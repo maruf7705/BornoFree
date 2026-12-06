@@ -1,15 +1,11 @@
-//! C ABI bridge used by the Linux Fcitx5 input-method addon.
-//!
-//! The API intentionally owns exactly one [`BornoEngine`] per Fcitx input
-//! context. This prevents an unfinished pre-kar or conjunct in one window
-//! from changing the text entered in another window.
+//! Stable C ABI wrapper around `borno-core` for Linux Fcitx5 and desktop integrations.
 
-use std::ffi::{c_char, CString};
+use std::ffi::CString;
+use std::os::raw::c_char;
 use std::ptr;
 
 use borno_core::{BornoEngine, EngineAction, InputMode};
 
-/// Action constants shared with `linux/fcitx5/include/borno_ffi.h`.
 pub const BORNO_ACTION_PASSTHROUGH: u32 = 0;
 pub const BORNO_ACTION_EMIT: u32 = 1;
 pub const BORNO_ACTION_REPLACE: u32 = 2;
@@ -17,16 +13,14 @@ pub const BORNO_ACTION_MODE_SWITCH: u32 = 3;
 pub const BORNO_ACTION_PREEDIT: u32 = 4;
 pub const BORNO_ACTION_COMMIT: u32 = 5;
 pub const BORNO_ACTION_RESET: u32 = 6;
+pub const BORNO_ACTION_COMMIT_AND_PREEDIT: u32 = 7;
 
-/// An owned response from the typing engine.
-///
-/// `text` is UTF-8 allocated by Rust. The caller must always release a
-/// non-null pointer through [`borno_action_free`].
 #[repr(C)]
 pub struct BornoAction {
     pub kind: u32,
     pub backspaces: usize,
     pub text: *mut c_char,
+    pub preedit: *mut c_char,
 }
 
 impl BornoAction {
@@ -35,6 +29,7 @@ impl BornoAction {
             kind: BORNO_ACTION_PASSTHROUGH,
             backspaces: 0,
             text: ptr::null_mut(),
+            preedit: ptr::null_mut(),
         }
     }
 }
@@ -53,39 +48,51 @@ fn into_ffi_action(action: EngineAction) -> BornoAction {
             kind: BORNO_ACTION_EMIT,
             backspaces: 0,
             text: owned_text(text),
+            preedit: ptr::null_mut(),
         },
         EngineAction::Replace { backspaces, text } => BornoAction {
             kind: BORNO_ACTION_REPLACE,
             backspaces,
             text: owned_text(text),
+            preedit: ptr::null_mut(),
         },
         EngineAction::Preedit(text) => BornoAction {
             kind: BORNO_ACTION_PREEDIT,
             backspaces: 0,
             text: owned_text(text),
+            preedit: ptr::null_mut(),
         },
         EngineAction::Commit(text) => BornoAction {
             kind: BORNO_ACTION_COMMIT,
             backspaces: 0,
             text: owned_text(text),
+            preedit: ptr::null_mut(),
+        },
+        EngineAction::CommitAndPreedit { commit, preedit } => BornoAction {
+            kind: BORNO_ACTION_COMMIT_AND_PREEDIT,
+            backspaces: 0,
+            text: owned_text(commit),
+            preedit: owned_text(preedit),
         },
         EngineAction::Reset => BornoAction {
             kind: BORNO_ACTION_RESET,
             backspaces: 0,
             text: ptr::null_mut(),
+            preedit: ptr::null_mut(),
         },
         EngineAction::ModeSwitch(_) => BornoAction {
             kind: BORNO_ACTION_MODE_SWITCH,
             backspaces: 0,
             text: ptr::null_mut(),
+            preedit: ptr::null_mut(),
         },
     }
 }
 
-/// Creates a Borno Unicode engine. Each Fcitx input context owns one handle.
+/// Creates a Zero-Backspace Preedit Borno Unicode engine. Each Fcitx input context owns one handle.
 #[no_mangle]
 pub extern "C" fn borno_engine_new() -> *mut BornoEngine {
-    let mut engine = BornoEngine::new();
+    let mut engine = BornoEngine::new_preedit();
     engine.set_mode(InputMode::BornoUnicode);
     Box::into_raw(Box::new(engine))
 }
@@ -96,6 +103,15 @@ pub unsafe extern "C" fn borno_engine_reset(engine: *mut BornoEngine) {
     if let Some(engine) = engine.as_mut() {
         engine.reset_buffers();
     }
+}
+
+/// Commits and clears any active preedit composition (e.g. before navigation or shortcuts).
+#[no_mangle]
+pub unsafe extern "C" fn borno_engine_flush(engine: *mut BornoEngine) -> BornoAction {
+    let Some(engine) = engine.as_mut() else {
+        return BornoAction::passthrough();
+    };
+    into_ffi_action(engine.flush())
 }
 
 /// Sets the input mode for the engine.
@@ -125,8 +141,8 @@ pub unsafe extern "C" fn borno_engine_free(engine: *mut BornoEngine) {
 /// Converts one normalized key event into an output action.
 ///
 /// `key` must be an ASCII printable character, Backspace (`8`), Tab (`9`),
-/// or Enter (`13`). Modified key chords pass through: Hyprland owns F12,
-/// Ctrl+Alt+V, and Ctrl+Alt+E and switches the Fcitx input method globally.
+/// Enter (`10`/`13`), or Escape (`27`). Modified key chords pass through:
+/// Hyprland/apps own `Ctrl` and `Alt` shortcuts and Fcitx switches modes globally.
 #[no_mangle]
 pub unsafe extern "C" fn borno_engine_handle_key(
     engine: *mut BornoEngine,
@@ -163,35 +179,62 @@ mod tests {
     use super::*;
     use std::ffi::CStr;
 
-    unsafe fn text_and_free(action: BornoAction) -> String {
+    unsafe fn take_all(action: BornoAction) -> (String, String) {
         let text = if action.text.is_null() {
             String::new()
         } else {
             CStr::from_ptr(action.text).to_str().unwrap().to_owned()
         };
+        let preedit = if action.preedit.is_null() {
+            String::new()
+        } else {
+            CStr::from_ptr(action.preedit).to_str().unwrap().to_owned()
+        };
         borno_action_free(action.text);
-        text
+        borno_action_free(action.preedit);
+        (text, preedit)
     }
 
     #[test]
-    fn starts_in_borno_unicode_and_returns_owned_utf8() {
+    fn starts_in_borno_unicode_zero_backspace_preedit() {
         let engine = borno_engine_new();
         let action = unsafe { borno_engine_handle_key(engine, 'j' as u32, 0, 0, 0) };
-        assert_eq!(action.kind, BORNO_ACTION_EMIT);
-        assert_eq!(unsafe { text_and_free(action) }, "ক");
+        assert_eq!(action.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(action.backspaces, 0);
+        assert_eq!(unsafe { take_all(action) }, ("ক".to_string(), String::new()));
+
+        // Completing split vowel ও with 'f' updates preedit without any backspaces
+        let action_e = unsafe { borno_engine_handle_key(engine, 'c' as u32, 0, 0, 0) };
+        assert_eq!(action_e.kind, BORNO_ACTION_COMMIT_AND_PREEDIT);
+        assert_eq!(unsafe { take_all(action_e) }, ("ক".to_string(), "ে".to_string()));
+
         unsafe { borno_engine_free(engine) };
     }
 
     #[test]
-    fn replacement_reports_unicode_backspaces() {
+    fn conjunct_reorders_pre_kar_inside_preedit_without_backspaces() {
         let engine = borno_engine_new();
-        let first = unsafe { borno_engine_handle_key(engine, 'g' as u32, 0, 0, 0) };
-        assert_eq!(unsafe { text_and_free(first) }, "্");
+        let a1 = unsafe { borno_engine_handle_key(engine, 'd' as u32, 0, 0, 0) };
+        assert_eq!(a1.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(unsafe { take_all(a1) }.0, "ি");
 
-        let replacement = unsafe { borno_engine_handle_key(engine, 'f' as u32, 0, 0, 0) };
-        assert_eq!(replacement.kind, BORNO_ACTION_REPLACE);
-        assert_eq!(replacement.backspaces, 1);
-        assert_eq!(unsafe { text_and_free(replacement) }, "আ");
+        let a2 = unsafe { borno_engine_handle_key(engine, 'j' as u32, 0, 0, 0) };
+        assert_eq!(a2.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(unsafe { take_all(a2) }.0, "কি");
+
+        let a3 = unsafe { borno_engine_handle_key(engine, 'g' as u32, 0, 0, 0) };
+        assert_eq!(a3.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(unsafe { take_all(a3) }.0, "ক্");
+
+        let a4 = unsafe { borno_engine_handle_key(engine, 'k' as u32, 0, 0, 0) };
+        assert_eq!(a4.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(a4.backspaces, 0);
+        assert_eq!(unsafe { take_all(a4) }.0, "ক্তি");
+
+        let flushed = unsafe { borno_engine_flush(engine) };
+        assert_eq!(flushed.kind, BORNO_ACTION_COMMIT);
+        assert_eq!(unsafe { take_all(flushed) }.0, "ক্তি");
+
         unsafe { borno_engine_free(engine) };
     }
 
@@ -199,12 +242,13 @@ mod tests {
     fn reset_drops_pending_pre_kar() {
         let engine = borno_engine_new();
         let pending = unsafe { borno_engine_handle_key(engine, 'd' as u32, 0, 0, 0) };
-        assert_eq!(pending.kind, BORNO_ACTION_REPLACE);
-        assert_eq!(unsafe { text_and_free(pending) }, "");
+        assert_eq!(pending.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(unsafe { take_all(pending) }.0, "ি");
 
         unsafe { borno_engine_reset(engine) };
         let key = unsafe { borno_engine_handle_key(engine, 'j' as u32, 0, 0, 0) };
-        assert_eq!(unsafe { text_and_free(key) }, "ক");
+        assert_eq!(key.kind, BORNO_ACTION_PREEDIT);
+        assert_eq!(unsafe { take_all(key) }.0, "ক");
         unsafe { borno_engine_free(engine) };
     }
 
@@ -223,5 +267,8 @@ mod tests {
         let action = unsafe { borno_engine_handle_key(ptr::null_mut(), 'j' as u32, 0, 0, 0) };
         assert_eq!(action.kind, BORNO_ACTION_PASSTHROUGH);
         assert!(action.text.is_null());
+        assert!(action.preedit.is_null());
+        let flushed = unsafe { borno_engine_flush(ptr::null_mut()) };
+        assert_eq!(flushed.kind, BORNO_ACTION_PASSTHROUGH);
     }
 }

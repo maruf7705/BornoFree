@@ -29,18 +29,29 @@ private:
     BornoEngine *engine_;
 };
 
+bool isFlushBeforePassthroughKey(const fcitx::KeyEvent &event) {
+    const auto sym = event.key().sym();
+    if (sym == FcitxKey_Return || sym == FcitxKey_KP_Enter ||
+        sym == FcitxKey_Tab || sym == FcitxKey_KP_Tab ||
+        sym == FcitxKey_ISO_Left_Tab ||
+        sym == FcitxKey_Left || sym == FcitxKey_Right ||
+        sym == FcitxKey_Up || sym == FcitxKey_Down ||
+        sym == FcitxKey_Home || sym == FcitxKey_End ||
+        sym == FcitxKey_Page_Up || sym == FcitxKey_Page_Down ||
+        sym == FcitxKey_Delete || sym == FcitxKey_Insert) {
+        return true;
+    }
+
+    const auto states = event.rawKey().states();
+    return states.test(fcitx::KeyState::Ctrl) ||
+           states.test(fcitx::KeyState::Alt) ||
+           states.test(fcitx::KeyState::Super);
+}
+
 bool normalizeKey(const fcitx::KeyEvent &event, uint32_t *key) {
     const auto sym = event.key().sym();
     if (sym == FcitxKey_BackSpace) {
         *key = '\b';
-        return true;
-    }
-    if (sym == FcitxKey_Return || sym == FcitxKey_KP_Enter) {
-        *key = '\n';
-        return true;
-    }
-    if (sym == FcitxKey_Tab) {
-        *key = '\t';
         return true;
     }
     if (sym == FcitxKey_Escape) {
@@ -49,11 +60,18 @@ bool normalizeKey(const fcitx::KeyEvent &event, uint32_t *key) {
     }
 
     const auto text = fcitx::Key::keySymToUTF8(sym);
-    if (text.size() != 1 || static_cast<unsigned char>(text[0]) > 0x7f) {
-        return false;
+    if (text.size() == 1 && static_cast<unsigned char>(text[0]) <= 0x7f) {
+        *key = static_cast<uint32_t>(static_cast<unsigned char>(text[0]));
+        return true;
     }
-    *key = static_cast<uint32_t>(static_cast<unsigned char>(text[0]));
-    return true;
+
+    const auto rawText = fcitx::Key::keySymToUTF8(event.rawKey().sym());
+    if (rawText.size() == 1 && static_cast<unsigned char>(rawText[0]) <= 0x7f) {
+        *key = static_cast<uint32_t>(static_cast<unsigned char>(rawText[0]));
+        return true;
+    }
+
+    return false;
 }
 
 void eraseBeforeCursor(fcitx::InputContext *inputContext, size_t count) {
@@ -75,19 +93,43 @@ void eraseBeforeCursor(fcitx::InputContext *inputContext, size_t count) {
 }
 
 void updatePreedit(fcitx::InputContext *inputContext, const std::string &text) {
-    if (text.empty()) {
-        inputContext->inputPanel().reset();
-        inputContext->updatePreedit();
-        inputContext->updateUserInterface(fcitx::UserInterfaceComponent::InputPanel);
-        return;
+    auto &panel = inputContext->inputPanel();
+    panel.reset();
+
+    if (!text.empty()) {
+        fcitx::Text preeditText(text, fcitx::TextFormatFlag::Underline);
+        preeditText.setCursor(static_cast<int>(text.size()));
+        if (inputContext->capabilityFlags().test(fcitx::CapabilityFlag::Preedit)) {
+            panel.setClientPreedit(preeditText);
+        } else {
+            panel.setPreedit(preeditText);
+        }
     }
 
-    fcitx::Text preeditText(text, fcitx::TextFormatFlag::Underline);
-    preeditText.setCursor(static_cast<int>(text.size()));
-    inputContext->inputPanel().setClientPreedit(preeditText);
-    inputContext->inputPanel().setPreedit(preeditText);
     inputContext->updatePreedit();
     inputContext->updateUserInterface(fcitx::UserInterfaceComponent::InputPanel);
+}
+
+void syncMode(const fcitx::InputMethodEntry &entry, BornoState *state) {
+    if (entry.uniqueName() == "borno-phonetic") {
+        borno_engine_set_mode(state->engine(), 3);
+    } else {
+        borno_engine_set_mode(state->engine(), 1);
+    }
+}
+
+void flushPreedit(fcitx::InputContext *inputContext, BornoState *state) {
+    const auto action = borno_engine_flush(state->engine());
+    std::string text = action.text == nullptr ? "" : action.text;
+    borno_action_free(action.text);
+    borno_action_free(action.preedit);
+
+    if (action.kind == BORNO_ACTION_COMMIT) {
+        updatePreedit(inputContext, "");
+        if (!text.empty()) {
+            inputContext->commitString(text);
+        }
+    }
 }
 
 class BornoFcitxEngine final : public fcitx::InputMethodEngineV2 {
@@ -105,17 +147,13 @@ public:
         updatePreedit(inputContext, "");
         auto *state = inputContext->propertyFor(&stateFactory_);
         state->reset();
-        if (entry.uniqueName() == "borno-phonetic") {
-            borno_engine_set_mode(state->engine(), 3);
-        } else {
-            borno_engine_set_mode(state->engine(), 1);
-        }
+        syncMode(entry, state);
     }
 
     void deactivate(const fcitx::InputMethodEntry &, fcitx::InputContextEvent &event) override {
         auto *inputContext = event.inputContext();
         updatePreedit(inputContext, "");
-        event.inputContext()->propertyFor(&stateFactory_)->reset();
+        inputContext->propertyFor(&stateFactory_)->reset();
     }
 
     void keyEvent(const fcitx::InputMethodEntry &entry, fcitx::KeyEvent &event) override {
@@ -123,28 +161,30 @@ public:
             return;
         }
 
+        auto *inputContext = event.inputContext();
+        auto *state = inputContext->propertyFor(&stateFactory_);
+        syncMode(entry, state);
+
+        // Flush active preedit cleanly before forwarding Return, Tab, navigation, or shortcuts.
+        if (isFlushBeforePassthroughKey(event)) {
+            flushPreedit(inputContext, state);
+            return;
+        }
+
         uint32_t key = 0;
         if (!normalizeKey(event, &key)) {
+            flushPreedit(inputContext, state);
             return;
         }
 
         const auto states = event.rawKey().states();
         const auto shift = states.test(fcitx::KeyState::Shift) ? 1 : 0;
-        const auto ctrl = states.test(fcitx::KeyState::Ctrl) ? 1 : 0;
-        const auto alt = states.test(fcitx::KeyState::Alt) ? 1 : 0;
-        auto *inputContext = event.inputContext();
-        auto *state = inputContext->propertyFor(&stateFactory_);
-
-        if (entry.uniqueName() == "borno-phonetic") {
-            borno_engine_set_mode(state->engine(), 3);
-        } else {
-            borno_engine_set_mode(state->engine(), 1);
-        }
-
-        const auto action = borno_engine_handle_key(state->engine(), key, shift, ctrl, alt);
+        const auto action = borno_engine_handle_key(state->engine(), key, shift, 0, 0);
 
         std::string text = action.text == nullptr ? "" : action.text;
+        std::string preedit = action.preedit == nullptr ? "" : action.preedit;
         borno_action_free(action.text);
+        borno_action_free(action.preedit);
 
         if (action.kind == BORNO_ACTION_PASSTHROUGH ||
             action.kind == BORNO_ACTION_MODE_SWITCH) {
@@ -161,6 +201,18 @@ public:
             updatePreedit(inputContext, "");
             if (!text.empty()) {
                 inputContext->commitString(text);
+            }
+            event.accept();
+            return;
+        }
+
+        if (action.kind == BORNO_ACTION_COMMIT_AND_PREEDIT) {
+            updatePreedit(inputContext, "");
+            if (!text.empty()) {
+                inputContext->commitString(text);
+            }
+            if (!preedit.empty()) {
+                updatePreedit(inputContext, preedit);
             }
             event.accept();
             return;

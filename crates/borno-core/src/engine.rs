@@ -1,8 +1,9 @@
 //! Core typing engine state machine and event dispatcher.
 
-use crate::unicode::create_borno_unicode_layout;
 use crate::layout::{InputMode, KeyboardLayout};
 use crate::phonetic::PhoneticEngine;
+use crate::syllable::{BijoySyllableFsm, BijoyToken, SyllableStep};
+use crate::unicode::create_borno_unicode_layout;
 
 /// Action emitted by the engine to the OS input driver.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,6 +21,11 @@ pub enum EngineAction {
     Preedit(String),
     /// Commit the completed composition string and reset preedit.
     Commit(String),
+    /// Atomically commit finished syllable(s) and set the next inline preedit.
+    CommitAndPreedit {
+        commit: String,
+        preedit: String,
+    },
     /// Reset active composition/preedit without committing.
     Reset,
     /// Layout mode was switched (e.g. from English to Borno Unicode).
@@ -30,11 +36,12 @@ pub enum EngineAction {
 pub struct BornoEngine {
     pub mode: InputMode,
     prev_bangla_mode: InputMode,
+    preedit_mode: bool,
     borno_unicode: KeyboardLayout,
     phonetic: PhoneticEngine,
+    syllable: BijoySyllableFsm,
+    last_screen_preedit: String,
     buffer: String,
-    pub pending_pre_kar: Option<char>,
-    pub pending_bindu: Option<char>,
     pub phonetic_raw_buffer: String,
     pub phonetic_rendered_len: usize,
 }
@@ -47,14 +54,24 @@ impl Default for BornoEngine {
 
 impl BornoEngine {
     pub fn new() -> Self {
+        Self::with_preedit_mode(false)
+    }
+
+    /// Creates an engine configured for inline Preedit composition (Zero-Backspace Wayland/Fcitx5).
+    pub fn new_preedit() -> Self {
+        Self::with_preedit_mode(true)
+    }
+
+    fn with_preedit_mode(preedit_mode: bool) -> Self {
         Self {
             mode: InputMode::English,
             prev_bangla_mode: InputMode::BornoUnicode,
+            preedit_mode,
             borno_unicode: create_borno_unicode_layout(),
             phonetic: PhoneticEngine::new(),
+            syllable: BijoySyllableFsm::new(),
+            last_screen_preedit: String::with_capacity(32),
             buffer: String::with_capacity(64),
-            pending_pre_kar: None,
-            pending_bindu: None,
             phonetic_raw_buffer: String::with_capacity(32),
             phonetic_rendered_len: 0,
         }
@@ -74,11 +91,46 @@ impl BornoEngine {
 
     /// Resets all active composition and typing buffers without changing the mode.
     pub fn reset_buffers(&mut self) {
+        self.syllable.reset();
+        self.last_screen_preedit.clear();
         self.buffer.clear();
-        self.pending_pre_kar = None;
-        self.pending_bindu = None;
         self.phonetic_raw_buffer.clear();
         self.phonetic_rendered_len = 0;
+    }
+
+    /// Commits and clears any active composition buffer (e.g. before navigation or shortcuts).
+    pub fn flush(&mut self) -> EngineAction {
+        match self.mode {
+            InputMode::BornoUnicode => {
+                let flushed = self.syllable.flush();
+                self.last_screen_preedit.clear();
+                self.buffer.clear();
+                if self.preedit_mode {
+                    match flushed {
+                        Some(text) => EngineAction::Commit(text),
+                        None => EngineAction::Passthrough,
+                    }
+                } else {
+                    EngineAction::Passthrough
+                }
+            }
+            InputMode::Phonetic => {
+                if !self.phonetic_raw_buffer.is_empty() {
+                    let out = self.phonetic.transliterate(&self.phonetic_raw_buffer);
+                    self.phonetic_raw_buffer.clear();
+                    self.phonetic_rendered_len = 0;
+                    EngineAction::Commit(out)
+                } else {
+                    EngineAction::Passthrough
+                }
+            }
+            _ => EngineAction::Passthrough,
+        }
+    }
+
+    /// Returns whether an inline syllable or phonetic preedit is currently active.
+    pub fn has_active_preedit(&self) -> bool {
+        !self.syllable.is_empty() || !self.phonetic_raw_buffer.is_empty()
     }
 
     /// Returns the current text buffer.
@@ -148,8 +200,9 @@ impl BornoEngine {
             }
         }
 
-        // If Ctrl or Alt is pressed (e.g. Ctrl+C, Ctrl+V, Alt+Tab), pass through.
+        // If Ctrl or Alt is pressed (e.g. Ctrl+C, Ctrl+V, Alt+Tab), clear active state and pass through.
         if ctrl || alt {
+            self.reset_buffers();
             return EngineAction::Passthrough;
         }
 
@@ -260,237 +313,142 @@ impl BornoEngine {
         }
     }
 
-    /// Handles keystrokes in Borno Unicode mode with intelligent pre-kar deferred reordering.
+    /// Handles keystrokes in Borno Unicode (Bijoy 52 parity) mode via the syllable preedit FSM.
     ///
-    /// Typists press pre-kars (ি, ে, ৈ) BEFORE the consonant.
-    /// Standard Unicode requires the consonant FIRST, then the vowel sign (Kar) SECOND.
-    /// This engine holds pre-kars and emits them in correct Unicode logical order.
+    /// Typists press pre-kars (`ি`, `ে`, `ৈ`) BEFORE the consonant cluster and Reph (`র্`) AFTER.
+    /// In preedit mode (`new_preedit`), all reordering and backspace recovery occur atomically in
+    /// the inline preedit string with zero synthetic backspaces.
+    /// In direct mode (`new`), the diff adapter converts state transitions into minimal `Emit`/`Replace`.
     fn handle_borno_unicode_key(&mut self, key: char, shift: bool) -> EngineAction {
-        // Backspace handling
-        if key == '\x08' {
-            if self.pending_bindu.is_some() {
-                self.pending_bindu = None;
-                return EngineAction::Replace {
-                    backspaces: 0,
-                    text: String::new(),
+        // Escape cancels/clears any active unfinished syllable.
+        if key == '\x1b' {
+            if self.preedit_mode {
+                return if self.syllable.is_empty() {
+                    self.syllable.reset();
+                    EngineAction::Passthrough
+                } else {
+                    self.syllable.reset();
+                    EngineAction::Reset
                 };
             }
-            if let Some(kar) = self.pending_pre_kar.take() {
-                if self.buffer.ends_with('্') {
-                    // Case 3 had replaced pre-kar with '্' on screen.
-                    // User hit backspace to undo 'g' ('্').
-                    // Erase '্' and restore the pre-kar to screen & buffer!
-                    self.buffer.pop();
-                    self.buffer.push(kar);
-                    return EngineAction::Replace {
-                        backspaces: 1,
-                        text: kar.to_string(),
-                    };
+            let old = std::mem::take(&mut self.last_screen_preedit);
+            self.syllable.reset();
+            self.buffer.clear();
+            let bs = old.chars().count();
+            return if bs > 0 {
+                EngineAction::Replace {
+                    backspaces: bs,
+                    text: String::new(),
                 }
-                return EngineAction::Replace {
-                    backspaces: 0,
-                    text: String::new(),
+            } else {
+                EngineAction::Passthrough
+            };
+        }
+
+        // Backspace undoes inside active preedit, or passes through when empty.
+        if key == '\x08' || key == '\x7f' {
+            let step = self.syllable.backspace();
+            return self.finish_syllable_step(step);
+        }
+
+        // Tab / Enter / Return flush any active preedit.
+        if matches!(key, '\t' | '\n' | '\r') {
+            let flushed = self.syllable.flush();
+            self.last_screen_preedit.clear();
+            self.buffer.clear();
+            if self.preedit_mode {
+                return match flushed {
+                    Some(text) if key == '\t' => EngineAction::Commit(format!("{}\t", text)),
+                    Some(text) => EngineAction::Commit(text),
+                    None => EngineAction::Passthrough,
                 };
             }
-            self.buffer.pop();
             return EngineAction::Passthrough;
         }
 
-        let layout = &self.borno_unicode;
-        let key_lower = key.to_ascii_lowercase();
-        let mapped = if key_lower == 'a' && shift {
-            let last_char = self.buffer.chars().last();
-            if last_char.is_none() || last_char.map(|c| c.is_whitespace() || c == '।').unwrap_or(false) {
-                "ঋ"
-            } else {
-                "র্"
-            }
+        if let Some(tok) = BijoyToken::classify(&self.borno_unicode, key, shift) {
+            let step = self.syllable.push(tok);
+            self.finish_syllable_step(step)
         } else {
-            match layout.lookup(key_lower, shift) {
-                Some(m) => m,
-                None => {
-                    // Unmapped key (Space, Enter, Tab, etc.)
-                    if let Some(kar) = self.pending_pre_kar.take() {
-                        let bindu = self.pending_bindu.take().map(|c| c.to_string()).unwrap_or_default();
-                        if self.buffer.ends_with('্') {
-                            self.buffer.pop();
-                            let text = format!("{}{}{}", kar, bindu, key);
-                            self.buffer.push_str(&text);
-                            return EngineAction::Replace {
-                                backspaces: 1,
-                                text,
-                            };
-                        }
-                        self.buffer.clear();
-                        return EngineAction::Emit(format!("{}{}{}", kar, bindu, key));
-                    }
-                    self.pending_bindu = None;
-                    self.buffer.clear();
-                    return EngineAction::Passthrough;
+            // Unmapped key (e.g. '.', ',', '?', '!'): flush active preedit and preserve key.
+            let flushed = self.syllable.flush();
+            self.last_screen_preedit.clear();
+            self.buffer.clear();
+            if self.preedit_mode {
+                match flushed {
+                    Some(text) => EngineAction::Commit(format!("{}{}", text, key)),
+                    None => EngineAction::Passthrough,
                 }
+            } else {
+                EngineAction::Passthrough
             }
+        }
+    }
+
+    fn finish_syllable_step(&mut self, step: SyllableStep) -> EngineAction {
+        if self.preedit_mode {
+            return match step {
+                SyllableStep::Preedit(p) => EngineAction::Preedit(p),
+                SyllableStep::Commit(c) => EngineAction::Commit(c),
+                SyllableStep::CommitAndPreedit { commit, preedit } => {
+                    EngineAction::CommitAndPreedit { commit, preedit }
+                }
+                SyllableStep::Reset => EngineAction::Reset,
+                SyllableStep::PassthroughBackspace => EngineAction::Passthrough,
+            };
+        }
+
+        if matches!(step, SyllableStep::PassthroughBackspace) {
+            self.last_screen_preedit.clear();
+            return EngineAction::Passthrough;
+        }
+
+        let old = std::mem::take(&mut self.last_screen_preedit);
+        let (target_full, next_preedit) = match step {
+            SyllableStep::Preedit(p) => (p.clone(), p),
+            SyllableStep::Commit(c) => (c, String::new()),
+            SyllableStep::CommitAndPreedit { commit, preedit } => {
+                (format!("{}{}", commit, preedit), preedit)
+            }
+            SyllableStep::Reset => (String::new(), String::new()),
+            SyllableStep::PassthroughBackspace => unreachable!(),
         };
 
-        // Case 1: Check if previous char in buffer is Hasanta ('্')
-        // Typing 'g' ('্') followed by a kar forms a full vowel (e.g. '্' + 'ি' = 'ই', '্' + 'া' = 'আ')
-        if self.buffer.ends_with('্') {
-            let probe = format!("{}{}", self.buffer, mapped);
-            for (seq, repl) in &layout.conjuncts {
-                if probe.ends_with(seq) {
-                    let backspaces = seq.chars().count() - 1;
-                    let prefix_len = probe.len() - seq.len();
-                    let bindu_str = self.pending_bindu.take().map(|c| c.to_string()).unwrap_or_default();
-                    let (text, new_buf) = if let Some(saved_kar) = self.pending_pre_kar.take() {
-                        (
-                            format!("{}{}{}", saved_kar, bindu_str, repl),
-                            format!("{}{}{}{}", &probe[..prefix_len], saved_kar, bindu_str, repl),
-                        )
-                    } else {
-                        (
-                            repl.clone(),
-                            format!("{}{}", &probe[..prefix_len], repl),
-                        )
-                    };
-                    self.buffer = new_buf;
-                    return EngineAction::Replace {
-                        backspaces,
-                        text,
-                    };
-                }
-            }
+        let lcp_chars = old
+            .chars()
+            .zip(target_full.chars())
+            .take_while(|(a, b)| a == b)
+            .count();
+        let bs = old.chars().count() - lcp_chars;
+        let suffix: String = target_full.chars().skip(lcp_chars).collect();
+        self.last_screen_preedit = next_preedit;
+
+        for _ in 0..bs {
+            self.buffer.pop();
         }
-
-        // Case 2: The current key produces a Pre-Kar ('ি', 'ে', 'ৈ')
-        let first_char = mapped.chars().next().unwrap_or(' ');
-        if mapped.chars().count() == 1 && crate::bengali::is_pre_kar(first_char) {
-            if let Some(prev_kar) = self.pending_pre_kar.take() {
-                // If a pre-kar was already held, emit the previous one and hold the new one
-                let bindu = self.pending_bindu.take().map(|c| c.to_string()).unwrap_or_default();
-                self.pending_pre_kar = Some(first_char);
-                let to_emit = format!("{}{}", prev_kar, bindu);
-                self.buffer.push_str(&to_emit);
-                return EngineAction::Emit(to_emit);
-            } else {
-                // Hold the pre-kar! Eat the physical keystroke (nothing emitted yet).
-                self.pending_pre_kar = Some(first_char);
-                return EngineAction::Replace {
-                    backspaces: 0,
-                    text: String::new(),
-                };
-            }
-        }
-
-        // Case 3: The current key produces Hasanta ('্') or a Phala ('্র', '্য') while buffer ends with Pre-Kar
-        if self.buffer.ends_with(|c| crate::bengali::is_pre_kar(c)) {
-            if mapped == "্" {
-                // Single Hasanta ('্'): extends consonant cluster (e.g. 'শক্তি' where typist typed 'ি' + 'ক' + '্' + 'ত')
-                if let Some(last_kar) = self.buffer.pop() {
-                    self.pending_pre_kar = Some(last_kar);
-                    self.buffer.push('্');
-                    return EngineAction::Replace {
-                        backspaces: 1,
-                        text: "্".to_string(),
-                    };
-                }
-            } else if mapped.starts_with('্') {
-                // Compound Phala (e.g. '্র' = '্' + 'র', '্য' = '্' + 'য'):
-                // Pre-kar was already attached to base consonant, now user adds R-phala / Ya-phala (e.g. 'তি' + '্র' -> 'ত্রি', 'পে' + '্র' -> 'প্রে').
-                // Invert the order: move pre-kar after the phala!
-                if let Some(last_kar) = self.buffer.pop() {
-                    let bindu_str = self.pending_bindu.take().map(|c| c.to_string()).unwrap_or_default();
-                    let text = format!("{}{}{}", mapped, last_kar, bindu_str);
-                    self.buffer.push_str(&text);
-                    return EngineAction::Replace {
-                        backspaces: 1,
-                        text,
-                    };
-                }
-            }
-        }
-
-        // Case 4: A Pre-Kar is currently held, and user typed a Consonant or combining sign
-        if let Some(kar) = self.pending_pre_kar {
-            // Check if user entered a combining mark (Chandrabindu 'ঁ', etc.) while pre-kar is held
-            if mapped == "ঁ" || (mapped.chars().count() == 1 && crate::bengali::is_combining_mark(first_char)) {
-                self.pending_bindu = Some(first_char);
-                return EngineAction::Replace {
-                    backspaces: 0,
-                    text: String::new(),
-                };
-            }
-
-            // If user typed Reph ('র্' = 'র' + '্') while a pre-kar is held,
-            // the pre-kar belongs to the subsequent base consonant (e.g. in 'ঊর্মি', 'ি' belongs to 'ম', not 'র্').
-            // Emit 'র্', add to buffer, but KEEP pending_pre_kar held!
-            if mapped == "র্" {
-                self.buffer.push_str("র্");
-                return EngineAction::Emit("র্".to_string());
-            }
-
-            self.pending_pre_kar = None;
-            let bindu = self.pending_bindu.take();
-            let first_ch = mapped.chars().next().unwrap_or(' ');
-            if crate::bengali::is_consonant(first_ch) {
-                let combined = if let Some(b) = bindu {
-                    format!("{}{}{}", mapped, kar, b)
-                } else {
-                    format!("{}{}", mapped, kar)
-                };
-                self.buffer.push_str(&combined);
-                return EngineAction::Emit(combined);
-            } else {
-                let bindu_str = bindu.map(|c| c.to_string()).unwrap_or_default();
-                if self.buffer.ends_with('্') {
-                    self.buffer.pop();
-                    let text = format!("{}{}{}", kar, bindu_str, mapped);
-                    self.buffer.push_str(&text);
-                    return EngineAction::Replace {
-                        backspaces: 1,
-                        text,
-                    };
-                } else {
-                    let combined = format!("{}{}{}", kar, bindu_str, mapped);
-                    // Check if combined matches any conjunct rule (e.g. 'ে' + 'া' -> 'ো', 'ে' + 'ৗ' -> 'ৌ')
-                    let mut matched_repl = None;
-                    for (seq, repl) in &layout.conjuncts {
-                        if combined.ends_with(seq) {
-                            matched_repl = Some((seq.clone(), repl.clone()));
-                            break;
-                        }
-                    }
-                    if let Some((seq, repl)) = matched_repl {
-                        let prefix = &combined[..combined.len() - seq.len()];
-                        let text = format!("{}{}", prefix, repl);
-                        self.buffer.push_str(&text);
-                        return EngineAction::Emit(text);
-                    } else {
-                        self.buffer.push_str(&combined);
-                        return EngineAction::Emit(combined);
-                    }
-                }
-            }
-        }
-
-        // Case 5: No pending pre-kar. Check conjunct replacements (e.g. 'ে' + 'া' -> 'ো')
-        let probe = format!("{}{}", self.buffer, mapped);
-        for (seq, repl) in &layout.conjuncts {
-            if probe.ends_with(seq) {
-                let backspaces = seq.chars().count() - 1;
-                let prefix_len = probe.len() - seq.len();
-                self.buffer = format!("{}{}", &probe[..prefix_len], repl);
-                return EngineAction::Replace {
-                    backspaces,
-                    text: repl.clone(),
-                };
-            }
-        }
-
-        self.buffer.push_str(mapped);
+        self.buffer.push_str(&suffix);
         if self.buffer.chars().count() > 32 {
-            let start = self.buffer.char_indices().nth_back(16).map(|(i, _)| i).unwrap_or(0);
+            let start = self
+                .buffer
+                .char_indices()
+                .nth_back(16)
+                .map(|(i, _)| i)
+                .unwrap_or(0);
             self.buffer = self.buffer[start..].to_string();
         }
-        EngineAction::Emit(mapped.to_string())
+
+        if bs == 0 {
+            if suffix.is_empty() {
+                EngineAction::Passthrough
+            } else {
+                EngineAction::Emit(suffix)
+            }
+        } else {
+            EngineAction::Replace {
+                backspaces: bs,
+                text: suffix,
+            }
+        }
     }
 }
 

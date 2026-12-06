@@ -84,6 +84,8 @@ name = "borno-ffi"
 version = "1.0.1"
 dependencies = [
  "borno-core",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

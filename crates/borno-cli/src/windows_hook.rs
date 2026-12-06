@@ -168,7 +168,7 @@ unsafe extern "system" fn keyboard_hook_proc(n_code: i32, w_param: usize, l_para
                     return 1; // Eat physical keystroke
                 }
                 EngineAction::Preedit(_) => {}
-                EngineAction::Commit(text) => {
+                EngineAction::Commit(text) | EngineAction::CommitAndPreedit { commit: text, .. } => {
                     for c in text.chars() {
                         send_unicode_char(c);
                     }

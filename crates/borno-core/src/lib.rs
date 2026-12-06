@@ -8,12 +8,14 @@ pub mod unicode;
 pub mod engine;
 pub mod layout;
 pub mod phonetic;
+pub mod syllable;
 
 pub use bengali::*;
 pub use unicode::*;
 pub use engine::*;
 pub use layout::*;
 pub use phonetic::*;
+pub use syllable::*;
 
 #[cfg(test)]
 mod tests {
@@ -58,66 +60,66 @@ mod tests {
         // 1. Test "কি" (typing Pre-Kar 'd' (ি) before 'j' (ক))
         assert_eq!(
             engine.handle_key('d', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ি".to_string())
         );
         assert_eq!(
             engine.handle_key('j', false, false, false),
-            EngineAction::Emit("কি".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "কি".to_string()
+            }
         );
 
         // 2. Test "কে" (typing Pre-Kar 'c' (ে) before 'j' (ক))
         assert_eq!(
             engine.handle_key('c', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ে".to_string())
         );
         assert_eq!(
             engine.handle_key('j', false, false, false),
-            EngineAction::Emit("কে".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "কে".to_string()
+            }
         );
 
         // 3. Test "রি" (typing Pre-Kar 'd' (ি) before 'v' (র))
         assert_eq!(
             engine.handle_key('d', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ি".to_string())
         );
         assert_eq!(
             engine.handle_key('v', false, false, false),
-            EngineAction::Emit("রি".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "রি".to_string()
+            }
         );
 
         // 4. Test "মি" in "আমি" (typing Pre-Kar 'd' (ি) before 'm' (ম))
         assert_eq!(
             engine.handle_key('d', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ি".to_string())
         );
         assert_eq!(
             engine.handle_key('m', false, false, false),
-            EngineAction::Emit("মি".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "মি".to_string()
+            }
         );
 
         // 5. Test "লো" (typing 'c' (ে) + Shift+'v' (ল) -> "লে", then 'f' (া) -> "লো")
         assert_eq!(
             engine.handle_key('c', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ে".to_string())
         );
         assert_eq!(
             engine.handle_key('v', true, false, false),
-            EngineAction::Emit("লে".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "লে".to_string()
+            }
         );
         assert_eq!(
             engine.handle_key('f', false, false, false),
@@ -178,14 +180,14 @@ mod tests {
         // 1. Shift+'c' (ৈ) + 'j' (ক) -> 'কৈ'
         assert_eq!(
             engine.handle_key('c', true, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ৈ".to_string())
         );
         assert_eq!(
             engine.handle_key('j', false, false, false),
-            EngineAction::Emit("কৈ".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "কৈ".to_string()
+            }
         );
 
         // Reset between words
@@ -217,14 +219,14 @@ mod tests {
         );
         assert_eq!(
             engine.handle_key('d', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
+            EngineAction::Emit("ি".to_string())
         );
         assert_eq!(
             engine.handle_key('j', false, false, false),
-            EngineAction::Emit("কি".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "কি".to_string()
+            }
         );
         assert_eq!(
             engine.handle_key('g', false, false, false),
@@ -264,7 +266,10 @@ mod tests {
         engine.handle_key('c', false, false, false);
         assert_eq!(
             engine.handle_key('v', true, false, false),
-            EngineAction::Emit("লে".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "লে".to_string()
+            }
         );
         assert_eq!(
             engine.handle_key('f', false, false, false),
@@ -346,20 +351,20 @@ mod tests {
         // Pre-kar test: type 'd' ('ি')
         engine.set_mode(InputMode::BornoUnicode);
         let act3 = engine.handle_key('d', false, false, false);
-        assert_eq!(
-            act3,
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string()
-            }
-        );
+        assert_eq!(act3, EngineAction::Emit("ি".to_string()));
 
         // Fcitx5 set_mode again
         engine.set_mode(InputMode::BornoUnicode);
 
-        // Type 'l' ('দ') -> must emit 'দি'
+        // Type 'l' ('দ') -> must produce 'দি'
         let act4 = engine.handle_key('l', false, false, false);
-        assert_eq!(act4, EngineAction::Emit("দি".to_string()));
+        assert_eq!(
+            act4,
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "দি".to_string()
+            }
+        );
     }
 
     #[test]
@@ -394,16 +399,7 @@ mod tests {
         let mut engine = BornoEngine::new();
         engine.set_mode(InputMode::BornoUnicode);
 
-        // 1. Shift+'a' at word start emits independent 'ঋ' (U+098B)
-        assert_eq!(
-            engine.handle_key('a', true, false, false),
-            EngineAction::Emit("ঋ".to_string())
-        );
-
-        // Reset
-        engine.handle_key(' ', false, false, false);
-
-        // 2. Unicode Layout dead-key: 'g' (্) + 'a' (ৃ) -> 'ঋ'
+        // 1. Bijoy 52 Unicode dead-key: 'g' (্) + 'a' (ৃ) -> 'ঋ'
         assert_eq!(
             engine.handle_key('g', false, false, false),
             EngineAction::Emit("্".to_string())
@@ -416,7 +412,8 @@ mod tests {
             }
         );
 
-        // 3. 'a' (unshifted) following a consonant emits 'ৃ' (U+09C3) -> 'কৃ'
+        // 2. 'a' (unshifted) following a consonant emits 'ৃ' (U+09C3) -> 'কৃ'
+        engine.handle_key(' ', false, false, false);
         assert_eq!(
             engine.handle_key('j', false, false, false),
             EngineAction::Emit("ক".to_string())
@@ -426,40 +423,43 @@ mod tests {
             EngineAction::Emit("ৃ".to_string())
         );
 
-        // 4. Shift+'a' following a consonant emits Reph 'র্' (U+09B0 U+09CD) -> 'কর্ম'
+        // 3. Bijoy 52 MoveL: Shift+'a' typed AFTER consonant prepends Reph 'র্' -> 'কর্ম'
         engine.handle_key(' ', false, false, false);
         assert_eq!(
             engine.handle_key('j', false, false, false),
             EngineAction::Emit("ক".to_string())
         );
         assert_eq!(
-            engine.handle_key('a', true, false, false),
-            EngineAction::Emit("র্".to_string())
-        );
-        assert_eq!(
             engine.handle_key('m', false, false, false),
             EngineAction::Emit("ম".to_string())
         );
+        assert_eq!(
+            engine.handle_key('a', true, false, false),
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "র্ম".to_string()
+            }
+        );
+        assert!(engine.get_buffer().ends_with("কর্ম"));
 
-        // 5. Khanda-Ta via backslash key '\'
+        // 4. Khanda-Ta via backslash key '\'
         engine.handle_key(' ', false, false, false);
         assert_eq!(
             engine.handle_key('\\', false, false, false),
             EngineAction::Emit("ৎ".to_string())
         );
 
-        // 6. Khanda-Ta via Shift+'g'
+        // 5. Bijoy 52 Dari (U+0964) via Shift+'g'
         assert_eq!(
             engine.handle_key('g', true, false, false),
-            EngineAction::Emit("ৎ".to_string())
+            EngineAction::Emit("।".to_string())
         );
 
-        // 7. Visarga via Shift+'\'
+        // 6. Visarga via Shift+'\'
         assert_eq!(
             engine.handle_key('\\', true, false, false),
             EngineAction::Emit("ঃ".to_string())
         );
-
     }
 
     #[test]
@@ -470,41 +470,34 @@ mod tests {
         // 1. Typing 'c' (ে) followed by Shift+'7' (ঁ) followed by 'j' (ক) -> "কেঁ"
         assert_eq!(
             engine.handle_key('c', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string(),
-            }
+            EngineAction::Emit("ে".to_string())
         );
         assert_eq!(
             engine.handle_key('7', true, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string(),
-            }
+            EngineAction::Emit("ঁ".to_string())
         );
         assert_eq!(
             engine.handle_key('j', false, false, false),
-            EngineAction::Emit("কেঁ".to_string())
+            EngineAction::Replace {
+                backspaces: 2,
+                text: "কেঁ".to_string()
+            }
         );
 
-        // 2. Typing 'd' (ি), then Backspace cancels the pending pre-kar cleanly without emitting
+        // 2. Typing 'd' (ি), then Backspace cancels the pending pre-kar cleanly
         engine.handle_key(' ', false, false, false);
         assert_eq!(
             engine.handle_key('d', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string(),
-            }
+            EngineAction::Emit("ি".to_string())
         );
         assert_eq!(
             engine.handle_key('\x08', false, false, false),
             EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string(),
+                backspaces: 1,
+                text: String::new(),
             }
         );
-        assert_eq!(engine.pending_pre_kar, None);
-        assert_eq!(engine.pending_bindu, None);
+        assert!(!engine.has_active_preedit());
     }
 
     #[test]
@@ -515,14 +508,14 @@ mod tests {
         // 1. Typing 'দেই': 'c' (ে) + 'l' (দ) + 'g' (্) + 'd' (ি) -> 'দেই'
         assert_eq!(
             engine.handle_key('c', false, false, false),
-            EngineAction::Replace {
-                backspaces: 0,
-                text: "".to_string(),
-            }
+            EngineAction::Emit("ে".to_string())
         );
         assert_eq!(
             engine.handle_key('l', false, false, false),
-            EngineAction::Emit("দে".to_string())
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "দে".to_string(),
+            }
         );
         assert_eq!(
             engine.handle_key('g', false, false, false),
@@ -629,14 +622,16 @@ mod tests {
         // 1. 'রাত্রি': 'v' (র) + 'f' (া) + 'd' (ি) + 'k' (ত) + 'z' (্র) -> 'রাত্রি'
         engine.handle_key('v', false, false, false);
         engine.handle_key('f', false, false, false);
-        engine.handle_key('d', false, false, false); // pending 'ি'
-        let act = engine.handle_key('k', false, false, false);
-        assert_eq!(act, EngineAction::Emit("তি".to_string()));
+        engine.handle_key('d', false, false, false);
+        engine.handle_key('k', false, false, false);
         let act = engine.handle_key('z', false, false, false);
-        assert_eq!(act, EngineAction::Replace {
-            backspaces: 1,
-            text: "্রি".to_string(),
-        });
+        assert_eq!(
+            act,
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "্রি".to_string(),
+            }
+        );
         assert_eq!(engine.get_buffer(), "রাত্রি");
 
         // 2. 'ওতপ্রোত': 'x' (ও) + 'k' (ত) + 'c' (ে) + 'r' (প) + 'z' (্র) + 'f' (া) + 'k' (ত) -> 'ওতপ্রোত'
@@ -644,42 +639,72 @@ mod tests {
         engine.handle_key('x', false, false, false);
         engine.handle_key('k', false, false, false);
         engine.handle_key('c', false, false, false);
-        engine.handle_key('r', false, false, false); // emits 'পে'
+        engine.handle_key('r', false, false, false);
         let act = engine.handle_key('z', false, false, false);
-        assert_eq!(act, EngineAction::Replace {
-            backspaces: 1,
-            text: "্রে".to_string(),
-        });
+        assert_eq!(
+            act,
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "্রে".to_string(),
+            }
+        );
         let act = engine.handle_key('f', false, false, false);
-        assert_eq!(act, EngineAction::Replace {
-            backspaces: 1,
-            text: "ো".to_string(),
-        });
+        assert_eq!(
+            act,
+            EngineAction::Replace {
+                backspaces: 1,
+                text: "ো".to_string(),
+            }
+        );
         engine.handle_key('k', false, false, false);
         assert!(engine.get_buffer().ends_with("ওতপ্রোত"));
 
-        // 3. 'ঊর্মি': 'g' (্) + 'S' (ঊ) + 'd' (ি) + 'A' (র্) + 'm' (ম) -> 'ঊর্মি'
+        // 3. 'ঊর্মি': 'g' (্) + 'S' (ঊ) + 'd' (ি) + 'm' (ম) + 'A' (র্ MoveL) -> 'ঊর্মি'
         engine.handle_key(' ', false, false, false);
         engine.handle_key('g', false, false, false);
         engine.handle_key('s', true, false, false); // 'ঊ'
-        engine.handle_key('d', false, false, false); // pending 'ি'
-        let act = engine.handle_key('a', true, false, false); // 'A' (র্)
-        assert_eq!(act, EngineAction::Emit("র্".to_string()));
-        let act = engine.handle_key('m', false, false, false); // 'ম'
-        assert_eq!(act, EngineAction::Emit("মি".to_string()));
+        engine.handle_key('d', false, false, false); // 'ি'
+        engine.handle_key('m', false, false, false); // 'মি'
+        engine.handle_key('a', true, false, false);  // 'A' (র্) -> 'র্মি'
         assert!(engine.get_buffer().ends_with("ঊর্মি"));
 
-        // 4. 'ঊর্ধ্বে': 'g' + 'S' (ঊ) + 'c' (ে) + 'A' (র্) + 'L' (ধ) + 'g' + 'h' (্ব) -> 'ঊর্ধ্বে'
+        // 4. 'ঊর্ধ্বে': 'g' + 'S' (ঊ) + 'c' (ে) + 'L' (ধ) + 'g' + 'h' (্ব) + 'A' (র্ MoveL) -> 'ঊর্ধ্বে'
         engine.handle_key(' ', false, false, false);
         engine.handle_key('g', false, false, false);
         engine.handle_key('s', true, false, false); // 'ঊ'
-        engine.handle_key('c', false, false, false); // pending 'ে'
-        engine.handle_key('a', true, false, false); // 'A' (র্)
-        let act = engine.handle_key('l', true, false, false); // 'L' (ধ) -> emits 'ধে'
-        assert_eq!(act, EngineAction::Emit("ধে".to_string()));
+        engine.handle_key('c', false, false, false); // 'ে'
+        engine.handle_key('l', true, false, false);  // 'ধ' -> 'ধে'
         engine.handle_key('g', false, false, false); // '্'
-        engine.handle_key('h', false, false, false); // 'ব'
+        engine.handle_key('h', false, false, false); // 'ব' -> 'ধ্বে'
+        engine.handle_key('a', true, false, false);  // 'A' (র্) -> 'র্ধ্বে'
         assert!(engine.get_buffer().ends_with("ঊর্ধ্বে"));
+    }
+
+    #[test]
+    fn test_zero_backspace_preedit_fsm_mode() {
+        let mut engine = BornoEngine::new_preedit();
+        engine.set_mode(InputMode::BornoUnicode);
+
+        assert_eq!(
+            engine.handle_key('d', false, false, false),
+            EngineAction::Preedit("ি".to_string())
+        );
+        assert_eq!(
+            engine.handle_key('j', false, false, false),
+            EngineAction::Preedit("কি".to_string())
+        );
+        assert_eq!(
+            engine.handle_key('g', false, false, false),
+            EngineAction::Preedit("ক্".to_string())
+        );
+        assert_eq!(
+            engine.handle_key('k', false, false, false),
+            EngineAction::Preedit("ক্তি".to_string())
+        );
+        assert_eq!(
+            engine.handle_key(' ', false, false, false),
+            EngineAction::Commit("ক্তি ".to_string())
+        );
     }
 }
 

@@ -1,0 +1,7435 @@
+{
+  "schema_version": "1.0.0",
+  "total_cases": 300,
+  "tier_summary": {
+    "1": 50,
+    "2": 60,
+    "3": 60,
+    "4": 70,
+    "5": 60
+  },
+  "cases": [
+    {
+      "id": "T1-001",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "F"
+      ],
+      "expected": "অ",
+      "expected_codepoints": [
+        "U+0985"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অ",
+      "note": "Direct Shift+f"
+    },
+    {
+      "id": "T1-002",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expected": "আ",
+      "expected_codepoints": [
+        "U+0986"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আ",
+      "note": "Link-key g + f"
+    },
+    {
+      "id": "T1-003",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "f"
+      ],
+      "expected": "আ",
+      "expected_codepoints": [
+        "U+0986"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আ",
+      "note": "অ + া -> আ"
+    },
+    {
+      "id": "T1-004",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "d"
+      ],
+      "expected": "ই",
+      "expected_codepoints": [
+        "U+0987"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ই",
+      "note": "Link-key g + d"
+    },
+    {
+      "id": "T1-005",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "D"
+      ],
+      "expected": "ঈ",
+      "expected_codepoints": [
+        "U+0988"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঈ",
+      "note": "Link-key g + Shift+d"
+    },
+    {
+      "id": "T1-006",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expected": "উ",
+      "expected_codepoints": [
+        "U+0989"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উ",
+      "note": "Link-key g + s"
+    },
+    {
+      "id": "T1-007",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "expected": "ঊ",
+      "expected_codepoints": [
+        "U+098A"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঊ",
+      "note": "Link-key g + Shift+s"
+    },
+    {
+      "id": "T1-008",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expected": "ঋ",
+      "expected_codepoints": [
+        "U+098B"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঋ",
+      "note": "Link-key g + a"
+    },
+    {
+      "id": "T1-009",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "c"
+      ],
+      "expected": "এ",
+      "expected_codepoints": [
+        "U+098F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "এ",
+      "note": "Link-key g + c"
+    },
+    {
+      "id": "T1-010",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "C"
+      ],
+      "expected": "ঐ",
+      "expected_codepoints": [
+        "U+0990"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঐ",
+      "note": "Link-key g + Shift+c"
+    },
+    {
+      "id": "T1-011",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "x"
+      ],
+      "expected": "ও",
+      "expected_codepoints": [
+        "U+0993"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ও",
+      "note": "Direct x"
+    },
+    {
+      "id": "T1-012",
+      "tier": 1,
+      "category": "independent_vowel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "X"
+      ],
+      "expected": "ঔ",
+      "expected_codepoints": [
+        "U+0994"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঔ",
+      "note": "Link-key g + Shift+x (ৗ)"
+    },
+    {
+      "id": "T1-013",
+      "tier": 1,
+      "category": "consonants_velar",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "J",
+        "o",
+        "O",
+        "q"
+      ],
+      "expected": "কখগঘঙ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+0996",
+        "U+0997",
+        "U+0998",
+        "U+0999"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কখগঘঙ",
+      "note": "Velar consonants"
+    },
+    {
+      "id": "T1-014",
+      "tier": 1,
+      "category": "consonants_palatal",
+      "kind": "sequence",
+      "keys": [
+        "y",
+        "Y",
+        "u",
+        "U",
+        "I"
+      ],
+      "expected": "চছজঝঞ",
+      "expected_codepoints": [
+        "U+099A",
+        "U+099B",
+        "U+099C",
+        "U+099D",
+        "U+099E"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "চছজঝঞ",
+      "note": "Palatal consonants"
+    },
+    {
+      "id": "T1-015",
+      "tier": 1,
+      "category": "consonants_retroflex",
+      "kind": "sequence",
+      "keys": [
+        "t",
+        "T",
+        "e",
+        "E",
+        "B"
+      ],
+      "expected": "টঠডঢণ",
+      "expected_codepoints": [
+        "U+099F",
+        "U+09A0",
+        "U+09A1",
+        "U+09A2",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "টঠডঢণ",
+      "note": "Retroflex + ণ"
+    },
+    {
+      "id": "T1-016",
+      "tier": 1,
+      "category": "consonants_dental",
+      "kind": "sequence",
+      "keys": [
+        "k",
+        "K",
+        "l",
+        "L",
+        "b"
+      ],
+      "expected": "তথদধন",
+      "expected_codepoints": [
+        "U+09A4",
+        "U+09A5",
+        "U+09A6",
+        "U+09A7",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "তথদধন",
+      "note": "Dental consonants"
+    },
+    {
+      "id": "T1-017",
+      "tier": 1,
+      "category": "consonants_labial",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "R",
+        "h",
+        "H",
+        "m"
+      ],
+      "expected": "পফবভম",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09AB",
+        "U+09AC",
+        "U+09AD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পফবভম",
+      "note": "Labial consonants"
+    },
+    {
+      "id": "T1-018",
+      "tier": 1,
+      "category": "consonants_approximant",
+      "kind": "sequence",
+      "keys": [
+        "w",
+        "v",
+        "V",
+        "M",
+        "N",
+        "n"
+      ],
+      "expected": "যরলশষস",
+      "expected_codepoints": [
+        "U+09AF",
+        "U+09B0",
+        "U+09B2",
+        "U+09B6",
+        "U+09B7",
+        "U+09B8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "যরলশষস",
+      "note": "Semivowels and sibilants"
+    },
+    {
+      "id": "T1-019",
+      "tier": 1,
+      "category": "consonants_tail",
+      "kind": "sequence",
+      "keys": [
+        "i",
+        "p",
+        "P",
+        "W",
+        "\\"
+      ],
+      "expected": "হড়ঢ়য়ৎ",
+      "expected_codepoints": [
+        "U+09B9",
+        "U+09DC",
+        "U+09DD",
+        "U+09DF",
+        "U+09CE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "হড়ঢ়য়ৎ",
+      "note": "হ, nukta ড়/ঢ়/য়, khanda-ta ৎ"
+    },
+    {
+      "id": "T1-020",
+      "tier": 1,
+      "category": "diacritics_standalone",
+      "kind": "sequence",
+      "keys": [
+        "Q",
+        "|",
+        "&"
+      ],
+      "expected": "ংঃঁ",
+      "expected_codepoints": [
+        "U+0982",
+        "U+0983",
+        "U+0981"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ংঃঁ",
+      "note": "Anusvara, visarga, chandrabindu"
+    },
+    {
+      "id": "T1-021",
+      "tier": 1,
+      "category": "digits_0_4",
+      "kind": "sequence",
+      "keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "expected": "১২৩৪০",
+      "expected_codepoints": [
+        "U+09E7",
+        "U+09E8",
+        "U+09E9",
+        "U+09EA",
+        "U+09E6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "১২৩৪০",
+      "note": "Bengali digits 1-4,0"
+    },
+    {
+      "id": "T1-022",
+      "tier": 1,
+      "category": "digits_5_9",
+      "kind": "sequence",
+      "keys": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "expected": "৫৬৭৮৯",
+      "expected_codepoints": [
+        "U+09EB",
+        "U+09EC",
+        "U+09ED",
+        "U+09EE",
+        "U+09EF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "৫৬৭৮৯",
+      "note": "Bengali digits 5-9"
+    },
+    {
+      "id": "T1-023",
+      "tier": 1,
+      "category": "punctuation_dari",
+      "kind": "sequence",
+      "keys": [
+        "G"
+      ],
+      "expected": "।",
+      "expected_codepoints": [
+        "U+0964"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "।",
+      "note": "Shift+g -> U+0964 Dari"
+    },
+    {
+      "id": "T1-024",
+      "tier": 1,
+      "category": "punctuation_taka",
+      "kind": "sequence",
+      "keys": [
+        "$"
+      ],
+      "expected": "৳",
+      "expected_codepoints": [
+        "U+09F3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "৳",
+      "note": "Shift+4 -> U+09F3 Taka"
+    },
+    {
+      "id": "T1-025",
+      "tier": 1,
+      "category": "punctuation_quotes",
+      "kind": "sequence",
+      "keys": [
+        "`",
+        "'",
+        "\"",
+        "~"
+      ],
+      "expected": "‘’”“",
+      "expected_codepoints": [
+        "U+2018",
+        "U+2019",
+        "U+201D",
+        "U+201C"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "‘’”“",
+      "note": "Bijoy smart quotes keys"
+    },
+    {
+      "id": "T1-026",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "V",
+        "m"
+      ],
+      "expected": "কলম",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09B2",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কলম",
+      "note": ""
+    },
+    {
+      "id": "T1-027",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "b"
+      ],
+      "expected": "মন",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মন",
+      "note": ""
+    },
+    {
+      "id": "T1-028",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "O",
+        "v"
+      ],
+      "expected": "ঘর",
+      "expected_codepoints": [
+        "U+0998",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঘর",
+      "note": ""
+    },
+    {
+      "id": "T1-029",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "R",
+        "V"
+      ],
+      "expected": "ফল",
+      "expected_codepoints": [
+        "U+09AB",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ফল",
+      "note": ""
+    },
+    {
+      "id": "T1-030",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "i",
+        "v"
+      ],
+      "expected": "শহর",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09B9",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শহর",
+      "note": ""
+    },
+    {
+      "id": "T1-031",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "b"
+      ],
+      "expected": "বন",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বন",
+      "note": ""
+    },
+    {
+      "id": "T1-032",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "u",
+        "V"
+      ],
+      "expected": "জল",
+      "expected_codepoints": [
+        "U+099C",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "জল",
+      "note": ""
+    },
+    {
+      "id": "T1-033",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "g",
+        "d"
+      ],
+      "expected": "বই",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+0987"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বই",
+      "note": ""
+    },
+    {
+      "id": "T1-034",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "J",
+        "h",
+        "v"
+      ],
+      "expected": "খবর",
+      "expected_codepoints": [
+        "U+0996",
+        "U+09AC",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "খবর",
+      "note": ""
+    },
+    {
+      "id": "T1-035",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "b",
+        "o",
+        "v"
+      ],
+      "expected": "নগর",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+0997",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নগর",
+      "note": ""
+    },
+    {
+      "id": "T1-036",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "o",
+        "o",
+        "b"
+      ],
+      "expected": "গগন",
+      "expected_codepoints": [
+        "U+0997",
+        "U+0997",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "গগন",
+      "note": ""
+    },
+    {
+      "id": "T1-037",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "j",
+        "V"
+      ],
+      "expected": "সকল",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0995",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সকল",
+      "note": ""
+    },
+    {
+      "id": "T1-038",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "b",
+        "W",
+        "b"
+      ],
+      "expected": "নয়ন",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+09DF",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নয়ন",
+      "note": ""
+    },
+    {
+      "id": "T1-039",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "H",
+        "h",
+        "b"
+      ],
+      "expected": "ভবন",
+      "expected_codepoints": [
+        "U+09AD",
+        "U+09AC",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ভবন",
+      "note": ""
+    },
+    {
+      "id": "T1-040",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "y",
+        "v",
+        "B"
+      ],
+      "expected": "চরণ",
+      "expected_codepoints": [
+        "U+099A",
+        "U+09B0",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "চরণ",
+      "note": ""
+    },
+    {
+      "id": "T1-041",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "y",
+        "V"
+      ],
+      "expected": "অচল",
+      "expected_codepoints": [
+        "U+0985",
+        "U+099A",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অচল",
+      "note": ""
+    },
+    {
+      "id": "T1-042",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "m",
+        "v"
+      ],
+      "expected": "অমর",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09AE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অমর",
+      "note": ""
+    },
+    {
+      "id": "T1-043",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "v",
+        "V"
+      ],
+      "expected": "সরল",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09B0",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সরল",
+      "note": ""
+    },
+    {
+      "id": "T1-044",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "l",
+        "m"
+      ],
+      "expected": "কদম",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09A6",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কদম",
+      "note": ""
+    },
+    {
+      "id": "T1-045",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s",
+        "l",
+        "W"
+      ],
+      "expected": "উদয়",
+      "expected_codepoints": [
+        "U+0989",
+        "U+09A6",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উদয়",
+      "note": ""
+    },
+    {
+      "id": "T1-046",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "D",
+        "o",
+        "V"
+      ],
+      "expected": "ঈগল",
+      "expected_codepoints": [
+        "U+0988",
+        "U+0997",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঈগল",
+      "note": ""
+    },
+    {
+      "id": "T1-047",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "a",
+        "B"
+      ],
+      "expected": "ঋণ",
+      "expected_codepoints": [
+        "U+098B",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঋণ",
+      "note": ""
+    },
+    {
+      "id": "T1-048",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "c",
+        "j"
+      ],
+      "expected": "এক",
+      "expected_codepoints": [
+        "U+098F",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "এক",
+      "note": ""
+    },
+    {
+      "id": "T1-049",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "x",
+        "u",
+        "b"
+      ],
+      "expected": "ওজন",
+      "expected_codepoints": [
+        "U+0993",
+        "U+099C",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ওজন",
+      "note": ""
+    },
+    {
+      "id": "T1-050",
+      "tier": 1,
+      "category": "simple_word",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "X",
+        "N",
+        "L"
+      ],
+      "expected": "ঔষধ",
+      "expected_codepoints": [
+        "U+0994",
+        "U+09B7",
+        "U+09A7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঔষধ",
+      "note": ""
+    },
+    {
+      "id": "T2-001",
+      "tier": 2,
+      "category": "post_kar_aa",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "f"
+      ],
+      "expected": "কা",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কা",
+      "note": ""
+    },
+    {
+      "id": "T2-002",
+      "tier": 2,
+      "category": "post_kar_ii",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "D"
+      ],
+      "expected": "কী",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কী",
+      "note": ""
+    },
+    {
+      "id": "T2-003",
+      "tier": 2,
+      "category": "post_kar_u",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "s"
+      ],
+      "expected": "কু",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কু",
+      "note": ""
+    },
+    {
+      "id": "T2-004",
+      "tier": 2,
+      "category": "post_kar_uu",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "S"
+      ],
+      "expected": "কূ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কূ",
+      "note": ""
+    },
+    {
+      "id": "T2-005",
+      "tier": 2,
+      "category": "post_kar_r",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "a"
+      ],
+      "expected": "কৃ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৃ",
+      "note": ""
+    },
+    {
+      "id": "T2-006",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "a"
+      ],
+      "expected": "মৃ",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09C3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মৃ",
+      "note": ""
+    },
+    {
+      "id": "T2-007",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "L",
+        "S"
+      ],
+      "expected": "বধূ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09A7",
+        "U+09C2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বধূ",
+      "note": ""
+    },
+    {
+      "id": "T2-008",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "H",
+        "f",
+        "k"
+      ],
+      "expected": "ভাত",
+      "expected_codepoints": [
+        "U+09AD",
+        "U+09BE",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ভাত",
+      "note": ""
+    },
+    {
+      "id": "T2-009",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "f",
+        "Y"
+      ],
+      "expected": "মাছ",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09BE",
+        "U+099B"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মাছ",
+      "note": ""
+    },
+    {
+      "id": "T2-010",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "R",
+        "s",
+        "V"
+      ],
+      "expected": "ফুল",
+      "expected_codepoints": [
+        "U+09AB",
+        "U+09C1",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ফুল",
+      "note": ""
+    },
+    {
+      "id": "T2-011",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "D",
+        "k"
+      ],
+      "expected": "শীত",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09C0",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শীত",
+      "note": ""
+    },
+    {
+      "id": "T2-012",
+      "tier": 2,
+      "category": "post_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "k",
+        "a",
+        "B"
+      ],
+      "expected": "তৃণ",
+      "expected_codepoints": [
+        "U+09A4",
+        "U+09C3",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "তৃণ",
+      "note": ""
+    },
+    {
+      "id": "T2-013",
+      "tier": 2,
+      "category": "pre_kar_i",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "j"
+      ],
+      "expected": "কি",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কি",
+      "note": ""
+    },
+    {
+      "id": "T2-014",
+      "tier": 2,
+      "category": "pre_kar_e",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j"
+      ],
+      "expected": "কে",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কে",
+      "note": ""
+    },
+    {
+      "id": "T2-015",
+      "tier": 2,
+      "category": "pre_kar_oi",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "j"
+      ],
+      "expected": "কৈ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৈ",
+      "note": ""
+    },
+    {
+      "id": "T2-016",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "l",
+        "b"
+      ],
+      "expected": "দিন",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09BF",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দিন",
+      "note": ""
+    },
+    {
+      "id": "T2-017",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "f",
+        "k"
+      ],
+      "expected": "রাত",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+09BE",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "রাত",
+      "note": ""
+    },
+    {
+      "id": "T2-018",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "h",
+        "V",
+        "f"
+      ],
+      "expected": "বেলা",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09C7",
+        "U+09B2",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বেলা",
+      "note": ""
+    },
+    {
+      "id": "T2-019",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "k",
+        "d",
+        "v"
+      ],
+      "expected": "তৈরি",
+      "expected_codepoints": [
+        "U+09A4",
+        "U+09C8",
+        "U+09B0",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "তৈরি",
+      "note": ""
+    },
+    {
+      "id": "T2-020",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "n",
+        "d",
+        "b",
+        "j"
+      ],
+      "expected": "সৈনিক",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09C8",
+        "U+09A8",
+        "U+09BF",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সৈনিক",
+      "note": ""
+    },
+    {
+      "id": "T2-021",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "b",
+        "l",
+        "D"
+      ],
+      "expected": "নদী",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+09A6",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নদী",
+      "note": ""
+    },
+    {
+      "id": "T2-022",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "V",
+        "d",
+        "J"
+      ],
+      "expected": "লিখি",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+09BF",
+        "U+0996",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লিখি",
+      "note": ""
+    },
+    {
+      "id": "T2-023",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "Y",
+        "d",
+        "h"
+      ],
+      "expected": "ছবি",
+      "expected_codepoints": [
+        "U+099B",
+        "U+09AC",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ছবি",
+      "note": ""
+    },
+    {
+      "id": "T2-024",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "Y",
+        "c",
+        "V"
+      ],
+      "expected": "ছেলে",
+      "expected_codepoints": [
+        "U+099B",
+        "U+09C7",
+        "U+09B2",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ছেলে",
+      "note": ""
+    },
+    {
+      "id": "T2-025",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "m",
+        "c",
+        "W"
+      ],
+      "expected": "মেয়ে",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09C7",
+        "U+09DF",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মেয়ে",
+      "note": ""
+    },
+    {
+      "id": "T2-026",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "l",
+        "c",
+        "M",
+        "v"
+      ],
+      "expected": "দেশের",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C7",
+        "U+09B6",
+        "U+09C7",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দেশের",
+      "note": ""
+    },
+    {
+      "id": "T2-027",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "J",
+        "V",
+        "f"
+      ],
+      "expected": "খেলা",
+      "expected_codepoints": [
+        "U+0996",
+        "U+09C7",
+        "U+09B2",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "খেলা",
+      "note": ""
+    },
+    {
+      "id": "T2-028",
+      "tier": 2,
+      "category": "pre_kar_word",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "j",
+        "V",
+        "f",
+        "n"
+      ],
+      "expected": "কৈলাস",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C8",
+        "U+09B2",
+        "U+09BE",
+        "U+09B8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৈলাস",
+      "note": ""
+    },
+    {
+      "id": "T2-029",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f",
+        "d",
+        "m"
+      ],
+      "expected": "আমি",
+      "expected_codepoints": [
+        "U+0986",
+        "U+09AE",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আমি",
+      "note": ""
+    },
+    {
+      "id": "T2-030",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "f",
+        "Q",
+        "V",
+        "f",
+        "c",
+        "l",
+        "M"
+      ],
+      "expected": "বাংলাদেশ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+0982",
+        "U+09B2",
+        "U+09BE",
+        "U+09A6",
+        "U+09C7",
+        "U+09B6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বাংলাদেশ",
+      "note": ""
+    },
+    {
+      "id": "T2-031",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "f",
+        "b",
+        "s",
+        "N"
+      ],
+      "expected": "মানুষ",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09BE",
+        "U+09A8",
+        "U+09C1",
+        "U+09B7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মানুষ",
+      "note": ""
+    },
+    {
+      "id": "T2-032",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "a",
+        "d",
+        "K",
+        "h",
+        "D"
+      ],
+      "expected": "পৃথিবী",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09C3",
+        "U+09A5",
+        "U+09BF",
+        "U+09AC",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পৃথিবী",
+      "note": ""
+    },
+    {
+      "id": "T2-033",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "h",
+        "l",
+        "f",
+        "W"
+      ],
+      "expected": "বিদায়",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BF",
+        "U+09A6",
+        "U+09BE",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বিদায়",
+      "note": ""
+    },
+    {
+      "id": "T2-034",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "f",
+        "b",
+        "d",
+        "n",
+        "j"
+      ],
+      "expected": "মানসিক",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09BE",
+        "U+09A8",
+        "U+09B8",
+        "U+09BF",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মানসিক",
+      "note": ""
+    },
+    {
+      "id": "T2-035",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f",
+        "j",
+        "f",
+        "M"
+      ],
+      "expected": "আকাশ",
+      "expected_codepoints": [
+        "U+0986",
+        "U+0995",
+        "U+09BE",
+        "U+09B6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আকাশ",
+      "note": ""
+    },
+    {
+      "id": "T2-036",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "j",
+        "f",
+        "V"
+      ],
+      "expected": "সকাল",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0995",
+        "U+09BE",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সকাল",
+      "note": ""
+    },
+    {
+      "id": "T2-037",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "r",
+        "s",
+        "v"
+      ],
+      "expected": "দুপুর",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+09AA",
+        "U+09C1",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুপুর",
+      "note": ""
+    },
+    {
+      "id": "T2-038",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "h",
+        "j",
+        "f",
+        "V"
+      ],
+      "expected": "বিকাল",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BF",
+        "U+0995",
+        "U+09BE",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বিকাল",
+      "note": ""
+    },
+    {
+      "id": "T2-039",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "d",
+        "v",
+        "h",
+        "f",
+        "v"
+      ],
+      "expected": "পরিবার",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09B0",
+        "U+09BF",
+        "U+09AC",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পরিবার",
+      "note": ""
+    },
+    {
+      "id": "T2-040",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "M",
+        "M",
+        "s"
+      ],
+      "expected": "শিশু",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09BF",
+        "U+09B6",
+        "U+09C1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শিশু",
+      "note": ""
+    },
+    {
+      "id": "T2-041",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "m",
+        "W"
+      ],
+      "expected": "সময়",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09AE",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সময়",
+      "note": ""
+    },
+    {
+      "id": "T2-042",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "u",
+        "D",
+        "h",
+        "b"
+      ],
+      "expected": "জীবন",
+      "expected_codepoints": [
+        "U+099C",
+        "U+09C0",
+        "U+09AC",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "জীবন",
+      "note": ""
+    },
+    {
+      "id": "T2-043",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "f",
+        "d",
+        "b"
+      ],
+      "expected": "পানি",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09BE",
+        "U+09A8",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পানি",
+      "note": ""
+    },
+    {
+      "id": "T2-044",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f",
+        "m",
+        "f",
+        "c",
+        "l",
+        "v"
+      ],
+      "expected": "আমাদের",
+      "expected_codepoints": [
+        "U+0986",
+        "U+09AE",
+        "U+09BE",
+        "U+09A6",
+        "U+09C7",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আমাদের",
+      "note": ""
+    },
+    {
+      "id": "T2-045",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "d",
+        "d",
+        "k",
+        "i",
+        "f",
+        "n"
+      ],
+      "expected": "ইতিহাস",
+      "expected_codepoints": [
+        "U+0987",
+        "U+09A4",
+        "U+09BF",
+        "U+09B9",
+        "U+09BE",
+        "U+09B8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ইতিহাস",
+      "note": ""
+    },
+    {
+      "id": "T2-046",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "s",
+        "v",
+        "s",
+        "N"
+      ],
+      "expected": "পুরুষ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09C1",
+        "U+09B0",
+        "U+09C1",
+        "U+09B7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পুরুষ",
+      "note": ""
+    },
+    {
+      "id": "T2-047",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "h",
+        "s",
+        "u"
+      ],
+      "expected": "সবুজ",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09AC",
+        "U+09C1",
+        "U+099C"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সবুজ",
+      "note": ""
+    },
+    {
+      "id": "T2-048",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "f",
+        "p",
+        "D"
+      ],
+      "expected": "বাড়ী",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+09DC",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বাড়ী",
+      "note": ""
+    },
+    {
+      "id": "T2-049",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "f",
+        "n",
+        "b"
+      ],
+      "expected": "শাসন",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09BE",
+        "U+09B8",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শাসন",
+      "note": ""
+    },
+    {
+      "id": "T2-050",
+      "tier": 2,
+      "category": "vocab",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "f",
+        "o",
+        "v"
+      ],
+      "expected": "সাগর",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09BE",
+        "U+0997",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সাগর",
+      "note": ""
+    },
+    {
+      "id": "T2-051",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "f",
+        "&",
+        "M"
+      ],
+      "expected": "বাঁশ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+0981",
+        "U+09B6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বাঁশ",
+      "note": ""
+    },
+    {
+      "id": "T2-052",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "y",
+        "f",
+        "&",
+        "l"
+      ],
+      "expected": "চাঁদ",
+      "expected_codepoints": [
+        "U+099A",
+        "U+09BE",
+        "U+0981",
+        "U+09A6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "চাঁদ",
+      "note": ""
+    },
+    {
+      "id": "T2-053",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "i",
+        "f",
+        "&",
+        "n"
+      ],
+      "expected": "হাঁস",
+      "expected_codepoints": [
+        "U+09B9",
+        "U+09BE",
+        "U+0981",
+        "U+09B8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "হাঁস",
+      "note": ""
+    },
+    {
+      "id": "T2-054",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "s",
+        "&",
+        "c",
+        "p"
+      ],
+      "expected": "কুঁড়ে",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C1",
+        "U+0981",
+        "U+09DC",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কুঁড়ে",
+      "note": ""
+    },
+    {
+      "id": "T2-055",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "n",
+        "&",
+        "d",
+        "p"
+      ],
+      "expected": "সিঁড়ি",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09BF",
+        "U+0981",
+        "U+09DC",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সিঁড়ি",
+      "note": ""
+    },
+    {
+      "id": "T2-056",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f",
+        "&",
+        "L",
+        "f",
+        "v"
+      ],
+      "expected": "আঁধার",
+      "expected_codepoints": [
+        "U+0986",
+        "U+0981",
+        "U+09A7",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আঁধার",
+      "note": ""
+    },
+    {
+      "id": "T2-057",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "f",
+        "&",
+        "k",
+        "f",
+        "v"
+      ],
+      "expected": "সাঁতার",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09BE",
+        "U+0981",
+        "U+09A4",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সাঁতার",
+      "note": ""
+    },
+    {
+      "id": "T2-058",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "E",
+        "&",
+        "d",
+        "j"
+      ],
+      "expected": "ঢেঁকি",
+      "expected_codepoints": [
+        "U+09A2",
+        "U+09C7",
+        "U+0981",
+        "U+0995",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঢেঁকি",
+      "note": ""
+    },
+    {
+      "id": "T2-059",
+      "tier": 2,
+      "category": "diacritic_bindu",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "s",
+        "&",
+        "d",
+        "K"
+      ],
+      "expected": "পুঁথি",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09C1",
+        "U+0981",
+        "U+09A5",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পুঁথি",
+      "note": ""
+    },
+    {
+      "id": "T2-060",
+      "tier": 2,
+      "category": "diacritic_visarga",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "|",
+        "J"
+      ],
+      "expected": "দুঃখ",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+0983",
+        "U+0996"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুঃখ",
+      "note": ""
+    },
+    {
+      "id": "T3-001",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "f"
+      ],
+      "expected": "কো",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কো",
+      "note": "ে + ক + া -> কো"
+    },
+    {
+      "id": "T3-002",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "f",
+        "c",
+        "b",
+        "f"
+      ],
+      "expected": "কোনো",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CB",
+        "U+09A8",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কোনো",
+      "note": ""
+    },
+    {
+      "id": "T3-003",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "Y",
+        "f",
+        "c",
+        "t",
+        "f"
+      ],
+      "expected": "ছোটো",
+      "expected_codepoints": [
+        "U+099B",
+        "U+09CB",
+        "U+099F",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ছোটো",
+      "note": ""
+    },
+    {
+      "id": "T3-004",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "c",
+        "p",
+        "f"
+      ],
+      "expected": "বড়ো",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09DC",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বড়ো",
+      "note": ""
+    },
+    {
+      "id": "T3-005",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "k",
+        "f",
+        "m",
+        "f",
+        "v"
+      ],
+      "expected": "তোমার",
+      "expected_codepoints": [
+        "U+09A4",
+        "U+09CB",
+        "U+09AE",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "তোমার",
+      "note": ""
+    },
+    {
+      "id": "T3-006",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "H",
+        "f",
+        "v"
+      ],
+      "expected": "ভোর",
+      "expected_codepoints": [
+        "U+09AD",
+        "U+09CB",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ভোর",
+      "note": ""
+    },
+    {
+      "id": "T3-007",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "n",
+        "f",
+        "b",
+        "f"
+      ],
+      "expected": "সোনা",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CB",
+        "U+09A8",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সোনা",
+      "note": ""
+    },
+    {
+      "id": "T3-008",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "V",
+        "f",
+        "i",
+        "f"
+      ],
+      "expected": "লোহা",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+09CB",
+        "U+09B9",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লোহা",
+      "note": ""
+    },
+    {
+      "id": "T3-009",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "J",
+        "f",
+        "V",
+        "f"
+      ],
+      "expected": "খোলা",
+      "expected_codepoints": [
+        "U+0996",
+        "U+09CB",
+        "U+09B2",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "খোলা",
+      "note": ""
+    },
+    {
+      "id": "T3-010",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "f",
+        "j",
+        "f"
+      ],
+      "expected": "পোকা",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CB",
+        "U+0995",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পোকা",
+      "note": ""
+    },
+    {
+      "id": "T3-011",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "O",
+        "f",
+        "p",
+        "f"
+      ],
+      "expected": "ঘোড়া",
+      "expected_codepoints": [
+        "U+0998",
+        "U+09CB",
+        "U+09DC",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঘোড়া",
+      "note": ""
+    },
+    {
+      "id": "T3-012",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "H",
+        "f",
+        "c",
+        "V",
+        "f"
+      ],
+      "expected": "ভালো",
+      "expected_codepoints": [
+        "U+09AD",
+        "U+09BE",
+        "U+09B2",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ভালো",
+      "note": ""
+    },
+    {
+      "id": "T3-013",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "x",
+        "k",
+        "c",
+        "r",
+        "z",
+        "f",
+        "k"
+      ],
+      "expected": "ওতপ্রোত",
+      "expected_codepoints": [
+        "U+0993",
+        "U+09A4",
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09CB",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ওতপ্রোত",
+      "note": ""
+    },
+    {
+      "id": "T3-014",
+      "tier": 3,
+      "category": "split_o_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "w",
+        "f",
+        "o",
+        "f",
+        "c",
+        "w",
+        "f",
+        "o"
+      ],
+      "expected": "যোগাযোগ",
+      "expected_codepoints": [
+        "U+09AF",
+        "U+09CB",
+        "U+0997",
+        "U+09BE",
+        "U+09AF",
+        "U+09CB",
+        "U+0997"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "যোগাযোগ",
+      "note": ""
+    },
+    {
+      "id": "T3-015",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "X"
+      ],
+      "expected": "কৌ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৌ",
+      "note": "ে + ক + ৗ -> কৌ"
+    },
+    {
+      "id": "T3-016",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "X",
+        "k",
+        "S",
+        "i",
+        "V"
+      ],
+      "expected": "কৌতূহল",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CC",
+        "U+09A4",
+        "U+09C2",
+        "U+09B9",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৌতূহল",
+      "note": ""
+    },
+    {
+      "id": "T3-017",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "o",
+        "X",
+        "v",
+        "h"
+      ],
+      "expected": "গৌরব",
+      "expected_codepoints": [
+        "U+0997",
+        "U+09CC",
+        "U+09B0",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "গৌরব",
+      "note": ""
+    },
+    {
+      "id": "T3-018",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "b",
+        "X",
+        "j",
+        "f"
+      ],
+      "expected": "নৌকা",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+09CC",
+        "U+0995",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নৌকা",
+      "note": ""
+    },
+    {
+      "id": "T3-019",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "l",
+        "X",
+        "p"
+      ],
+      "expected": "দৌড়",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09CC",
+        "U+09DC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দৌড়",
+      "note": ""
+    },
+    {
+      "id": "T3-020",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "X",
+        "N"
+      ],
+      "expected": "পৌষ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CC",
+        "U+09B7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পৌষ",
+      "note": ""
+    },
+    {
+      "id": "T3-021",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "m",
+        "X",
+        "m",
+        "f",
+        "d",
+        "Y"
+      ],
+      "expected": "মৌমাছি",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09CC",
+        "U+09AE",
+        "U+09BE",
+        "U+099B",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মৌমাছি",
+      "note": ""
+    },
+    {
+      "id": "T3-022",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "w",
+        "X",
+        "h",
+        "b"
+      ],
+      "expected": "যৌবন",
+      "expected_codepoints": [
+        "U+09AF",
+        "U+09CC",
+        "U+09AC",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "যৌবন",
+      "note": ""
+    },
+    {
+      "id": "T3-023",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "V",
+        "X",
+        "i"
+      ],
+      "expected": "লৌহ",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+09CC",
+        "U+09B9"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লৌহ",
+      "note": ""
+    },
+    {
+      "id": "T3-024",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "H",
+        "X",
+        "c",
+        "o",
+        "f",
+        "d",
+        "V",
+        "j"
+      ],
+      "expected": "ভৌগোলিক",
+      "expected_codepoints": [
+        "U+09AD",
+        "U+09CC",
+        "U+0997",
+        "U+09CB",
+        "U+09B2",
+        "U+09BF",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ভৌগোলিক",
+      "note": ""
+    },
+    {
+      "id": "T3-025",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "X",
+        "M",
+        "V"
+      ],
+      "expected": "কৌশল",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CC",
+        "U+09B6",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৌশল",
+      "note": ""
+    },
+    {
+      "id": "T3-026",
+      "tier": 3,
+      "category": "split_ou_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "X",
+        "&",
+        "c",
+        "Y"
+      ],
+      "expected": "পৌঁছে",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CC",
+        "U+0981",
+        "U+099B",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পৌঁছে",
+      "note": "Split ৌ + bindu + ছে"
+    },
+    {
+      "id": "T3-027",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "m",
+        "A"
+      ],
+      "expected": "কর্ম",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09B0",
+        "U+09CD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কর্ম",
+      "note": "ক + ম + র্ -> কর্ম"
+    },
+    {
+      "id": "T3-028",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "L",
+        "m",
+        "A"
+      ],
+      "expected": "ধর্ম",
+      "expected_codepoints": [
+        "U+09A7",
+        "U+09B0",
+        "U+09CD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ধর্ম",
+      "note": ""
+    },
+    {
+      "id": "T3-029",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "m",
+        "A"
+      ],
+      "expected": "মর্ম",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09B0",
+        "U+09CD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মর্ম",
+      "note": ""
+    },
+    {
+      "id": "T3-030",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "o",
+        "h",
+        "A"
+      ],
+      "expected": "গর্ব",
+      "expected_codepoints": [
+        "U+0997",
+        "U+09B0",
+        "U+09CD",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "গর্ব",
+      "note": ""
+    },
+    {
+      "id": "T3-031",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "K",
+        "A"
+      ],
+      "expected": "অর্থ",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09B0",
+        "U+09CD",
+        "U+09A5"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অর্থ",
+      "note": ""
+    },
+    {
+      "id": "T3-032",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "j",
+        "A"
+      ],
+      "expected": "অর্ক",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09B0",
+        "U+09CD",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অর্ক",
+      "note": ""
+    },
+    {
+      "id": "T3-033",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "Z",
+        "K",
+        "A"
+      ],
+      "expected": "ব্যর্থ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09CD",
+        "U+09AF",
+        "U+09B0",
+        "U+09CD",
+        "U+09A5"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ব্যর্থ",
+      "note": ""
+    },
+    {
+      "id": "T3-034",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "S",
+        "J",
+        "A"
+      ],
+      "expected": "মূর্খ",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09C2",
+        "U+09B0",
+        "U+09CD",
+        "U+0996"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মূর্খ",
+      "note": ""
+    },
+    {
+      "id": "T3-035",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "S",
+        "d",
+        "m",
+        "A"
+      ],
+      "expected": "ঊর্মি",
+      "expected_codepoints": [
+        "U+098A",
+        "U+09B0",
+        "U+09CD",
+        "U+09AE",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঊর্মি",
+      "note": ""
+    },
+    {
+      "id": "T3-036",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "f",
+        "d",
+        "k",
+        "A",
+        "j"
+      ],
+      "expected": "কার্তিক",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+09B0",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কার্তিক",
+      "note": ""
+    },
+    {
+      "id": "T3-037",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "D",
+        "d",
+        "k",
+        "A"
+      ],
+      "expected": "কীর্তি",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C0",
+        "U+09B0",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কীর্তি",
+      "note": ""
+    },
+    {
+      "id": "T3-038",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "S",
+        "d",
+        "k",
+        "A"
+      ],
+      "expected": "মূর্তি",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09C2",
+        "U+09B0",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মূর্তি",
+      "note": ""
+    },
+    {
+      "id": "T3-039",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "o",
+        "A",
+        "f"
+      ],
+      "expected": "দুর্গা",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+09B0",
+        "U+09CD",
+        "U+0997",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুর্গা",
+      "note": ""
+    },
+    {
+      "id": "T3-040",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "N",
+        "A",
+        "f"
+      ],
+      "expected": "বর্ষা",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09B0",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বর্ষা",
+      "note": ""
+    },
+    {
+      "id": "T3-041",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "S",
+        "w",
+        "A"
+      ],
+      "expected": "সূর্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09C2",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সূর্য",
+      "note": ""
+    },
+    {
+      "id": "T3-042",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "f",
+        "w",
+        "A"
+      ],
+      "expected": "কার্য",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কার্য",
+      "note": ""
+    },
+    {
+      "id": "T3-043",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "M",
+        "A",
+        "j"
+      ],
+      "expected": "দর্শক",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09B0",
+        "U+09CD",
+        "U+09B6",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দর্শক",
+      "note": ""
+    },
+    {
+      "id": "T3-044",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "h",
+        "A",
+        "k"
+      ],
+      "expected": "পর্বত",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09B0",
+        "U+09CD",
+        "U+09AC",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পর্বত",
+      "note": ""
+    },
+    {
+      "id": "T3-045",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "b",
+        "c",
+        "l",
+        "A",
+        "M"
+      ],
+      "expected": "নির্দেশ",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+09BF",
+        "U+09B0",
+        "U+09CD",
+        "U+09A6",
+        "U+09C7",
+        "U+09B6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নির্দেশ",
+      "note": ""
+    },
+    {
+      "id": "T3-046",
+      "tier": 3,
+      "category": "reph_movel",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "c",
+        "w",
+        "A",
+        "f",
+        "o"
+      ],
+      "expected": "দুর্যোগ",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF",
+        "U+09CB",
+        "U+0997"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুর্যোগ",
+      "note": ""
+    },
+    {
+      "id": "T3-047",
+      "tier": 3,
+      "category": "phola_ja",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "Z",
+        "f",
+        "j",
+        "v",
+        "B"
+      ],
+      "expected": "ব্যাকরণ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+0995",
+        "U+09B0",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ব্যাকরণ",
+      "note": ""
+    },
+    {
+      "id": "T3-048",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "z",
+        "d",
+        "k"
+      ],
+      "expected": "প্রতি",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09A4",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রতি",
+      "note": ""
+    },
+    {
+      "id": "T3-049",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "z",
+        "d",
+        "j",
+        "z",
+        "W",
+        "f"
+      ],
+      "expected": "প্রক্রিয়া",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+0995",
+        "U+09CD",
+        "U+09B0",
+        "U+09BF",
+        "U+09DF",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রক্রিয়া",
+      "note": ""
+    },
+    {
+      "id": "T3-050",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "M",
+        "z",
+        "B",
+        "D"
+      ],
+      "expected": "শ্রেণী",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09A3",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শ্রেণী",
+      "note": ""
+    },
+    {
+      "id": "T3-051",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "M",
+        "z",
+        "d",
+        "B"
+      ],
+      "expected": "শ্রেণি",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09A3",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শ্রেণি",
+      "note": ""
+    },
+    {
+      "id": "T3-052",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "n",
+        "z",
+        "f",
+        "k"
+      ],
+      "expected": "স্রোত",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+09B0",
+        "U+09CB",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্রোত",
+      "note": ""
+    },
+    {
+      "id": "T3-053",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "j",
+        "z",
+        "c",
+        "j",
+        "t"
+      ],
+      "expected": "ক্রিকেট",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B0",
+        "U+09BF",
+        "U+0995",
+        "U+09C7",
+        "U+099F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্রিকেট",
+      "note": ""
+    },
+    {
+      "id": "T3-054",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "r",
+        "z",
+        "W"
+      ],
+      "expected": "প্রিয়",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09BF",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রিয়",
+      "note": ""
+    },
+    {
+      "id": "T3-055",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "z",
+        "m"
+      ],
+      "expected": "প্রেম",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রেম",
+      "note": ""
+    },
+    {
+      "id": "T3-056",
+      "tier": 3,
+      "category": "phola_ra",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "z",
+        "f",
+        "o",
+        "z",
+        "f",
+        "m"
+      ],
+      "expected": "প্রোগ্রাম",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09CB",
+        "U+0997",
+        "U+09CD",
+        "U+09B0",
+        "U+09BE",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রোগ্রাম",
+      "note": ""
+    },
+    {
+      "id": "T3-057",
+      "tier": 3,
+      "category": "phola_ja",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "Z",
+        "f",
+        "J",
+        "Z",
+        "f"
+      ],
+      "expected": "ব্যাখ্যা",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+0996",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ব্যাখ্যা",
+      "note": ""
+    },
+    {
+      "id": "T3-058",
+      "tier": 3,
+      "category": "phola_ba",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "h",
+        "M",
+        "g",
+        "h"
+      ],
+      "expected": "বিশ্ব",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BF",
+        "U+09B6",
+        "U+09CD",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বিশ্ব",
+      "note": ""
+    },
+    {
+      "id": "T3-059",
+      "tier": 3,
+      "category": "phola_ma",
+      "kind": "sequence",
+      "keys": [
+        "u",
+        "b",
+        "g",
+        "m"
+      ],
+      "expected": "জন্ম",
+      "expected_codepoints": [
+        "U+099C",
+        "U+09A8",
+        "U+09CD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "জন্ম",
+      "note": ""
+    },
+    {
+      "id": "T3-060",
+      "tier": 3,
+      "category": "phola_la",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "g",
+        "V",
+        "f",
+        "b",
+        "g",
+        "k"
+      ],
+      "expected": "ক্লান্ত",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B2",
+        "U+09BE",
+        "U+09A8",
+        "U+09CD",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্লান্ত",
+      "note": ""
+    },
+    {
+      "id": "T4-001",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "g",
+        "N",
+        "m",
+        "f"
+      ],
+      "expected": "ক্ষমা",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09AE",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্ষমা",
+      "note": "ক + ্ + ষ + মা"
+    },
+    {
+      "id": "T4-002",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "M",
+        "j",
+        "g",
+        "N",
+        "f"
+      ],
+      "expected": "শিক্ষা",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09BF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শিক্ষা",
+      "note": "শি + ক্ষা"
+    },
+    {
+      "id": "T4-003",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "j",
+        "g",
+        "N",
+        "v"
+      ],
+      "expected": "অক্ষর",
+      "expected_codepoints": [
+        "U+0985",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অক্ষর",
+      "note": "অ + ক্ষ + র"
+    },
+    {
+      "id": "T4-004",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "d",
+        "j",
+        "g",
+        "N",
+        "B"
+      ],
+      "expected": "দক্ষিণ",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BF",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দক্ষিণ",
+      "note": "দ + ক্ষি + ণ"
+    },
+    {
+      "id": "T4-005",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "v",
+        "D",
+        "j",
+        "g",
+        "N",
+        "f"
+      ],
+      "expected": "পরীক্ষা",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09B0",
+        "U+09C0",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পরীক্ষা",
+      "note": "প + রী + ক্ষা"
+    },
+    {
+      "id": "T4-006",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "j",
+        "g",
+        "N",
+        "f",
+        "H"
+      ],
+      "expected": "ক্ষোভ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CB",
+        "U+09AD"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্ষোভ",
+      "note": "ক্ষো + ভ"
+    },
+    {
+      "id": "T4-007",
+      "tier": 4,
+      "category": "conjunct_kkh",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "Q",
+        "d",
+        "j",
+        "g",
+        "N",
+        "r",
+        "g",
+        "k"
+      ],
+      "expected": "সংক্ষিপ্ত",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0982",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BF",
+        "U+09AA",
+        "U+09CD",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সংক্ষিপ্ত",
+      "note": "সং + ক্ষি + প্ত"
+    },
+    {
+      "id": "T4-008",
+      "tier": 4,
+      "category": "conjunct_gg",
+      "kind": "sequence",
+      "keys": [
+        "u",
+        "g",
+        "I",
+        "f",
+        "b"
+      ],
+      "expected": "জ্ঞান",
+      "expected_codepoints": [
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "জ্ঞান",
+      "note": "জ্ঞা + ন"
+    },
+    {
+      "id": "T4-009",
+      "tier": 4,
+      "category": "conjunct_gg",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "h",
+        "u",
+        "g",
+        "I",
+        "f",
+        "b"
+      ],
+      "expected": "বিজ্ঞান",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09BF",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বিজ্ঞান",
+      "note": "বি + জ্ঞা + ন"
+    },
+    {
+      "id": "T4-010",
+      "tier": 4,
+      "category": "conjunct_gg",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "u",
+        "g",
+        "I",
+        "f",
+        "k"
+      ],
+      "expected": "অজ্ঞাত",
+      "expected_codepoints": [
+        "U+0985",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অজ্ঞাত",
+      "note": "অ + জ্ঞা + ত"
+    },
+    {
+      "id": "T4-011",
+      "tier": 4,
+      "category": "conjunct_gg",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "Q",
+        "u",
+        "g",
+        "I",
+        "f"
+      ],
+      "expected": "সংজ্ঞা",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0982",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সংজ্ঞা",
+      "note": "সং + জ্ঞা"
+    },
+    {
+      "id": "T4-012",
+      "tier": 4,
+      "category": "conjunct_gg",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "u",
+        "u",
+        "g",
+        "I",
+        "f",
+        "n",
+        "f"
+      ],
+      "expected": "জিজ্ঞাসা",
+      "expected_codepoints": [
+        "U+099C",
+        "U+09BF",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE",
+        "U+09B8",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "জিজ্ঞাসা",
+      "note": "জি + জ্ঞা + সা"
+    },
+    {
+      "id": "T4-013",
+      "tier": 4,
+      "category": "conjunct_hm",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "z",
+        "i",
+        "g",
+        "m",
+        "f"
+      ],
+      "expected": "ব্রহ্মা",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09CD",
+        "U+09B0",
+        "U+09B9",
+        "U+09CD",
+        "U+09AE",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ব্রহ্মা",
+      "note": "ব্র + হ্মা"
+    },
+    {
+      "id": "T4-014",
+      "tier": 4,
+      "category": "conjunct_hm",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "z",
+        "f",
+        "i",
+        "g",
+        "m",
+        "B"
+      ],
+      "expected": "ব্রাহ্মণ",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09CD",
+        "U+09B0",
+        "U+09BE",
+        "U+09B9",
+        "U+09CD",
+        "U+09AE",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ব্রাহ্মণ",
+      "note": "ব্রা + হ্ম + ণ"
+    },
+    {
+      "id": "T4-015",
+      "tier": 4,
+      "category": "conjunct_nj",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "I",
+        "g",
+        "u",
+        "d",
+        "V"
+      ],
+      "expected": "অঞ্জলি",
+      "expected_codepoints": [
+        "U+0985",
+        "U+099E",
+        "U+09CD",
+        "U+099C",
+        "U+09B2",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অঞ্জলি",
+      "note": "অ + ঞ্জ + লি"
+    },
+    {
+      "id": "T4-016",
+      "tier": 4,
+      "category": "conjunct_nc",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "I",
+        "g",
+        "y",
+        "V"
+      ],
+      "expected": "অঞ্চল",
+      "expected_codepoints": [
+        "U+0985",
+        "U+099E",
+        "U+09CD",
+        "U+099A",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অঞ্চল",
+      "note": "অ + ঞ্চ + ল"
+    },
+    {
+      "id": "T4-017",
+      "tier": 4,
+      "category": "conjunct_nc",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "I",
+        "g",
+        "y",
+        "W"
+      ],
+      "expected": "সঞ্চয়",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+099E",
+        "U+09CD",
+        "U+099A",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সঞ্চয়",
+      "note": "স + ঞ্চ + য়"
+    },
+    {
+      "id": "T4-018",
+      "tier": 4,
+      "category": "conjunct_tt",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s",
+        "k",
+        "g",
+        "k",
+        "v"
+      ],
+      "expected": "উত্তর",
+      "expected_codepoints": [
+        "U+0989",
+        "U+09A4",
+        "U+09CD",
+        "U+09A4",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উত্তর",
+      "note": "উ + ত্ত + র"
+    },
+    {
+      "id": "T4-019",
+      "tier": 4,
+      "category": "conjunct_tth",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s",
+        "k",
+        "g",
+        "K",
+        "f",
+        "b"
+      ],
+      "expected": "উত্থান",
+      "expected_codepoints": [
+        "U+0989",
+        "U+09A4",
+        "U+09CD",
+        "U+09A5",
+        "U+09BE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উত্থান",
+      "note": "উ + ত্থা + ন"
+    },
+    {
+      "id": "T4-020",
+      "tier": 4,
+      "category": "conjunct_ddh",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "s",
+        "d",
+        "l",
+        "g",
+        "L"
+      ],
+      "expected": "বুদ্ধি",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09C1",
+        "U+09A6",
+        "U+09CD",
+        "U+09A7",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বুদ্ধি",
+      "note": "বু + দ্ধি"
+    },
+    {
+      "id": "T4-021",
+      "tier": 4,
+      "category": "conjunct_ddh",
+      "kind": "sequence",
+      "keys": [
+        "w",
+        "s",
+        "l",
+        "g",
+        "L"
+      ],
+      "expected": "যুদ্ধ",
+      "expected_codepoints": [
+        "U+09AF",
+        "U+09C1",
+        "U+09A6",
+        "U+09CD",
+        "U+09A7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "যুদ্ধ",
+      "note": "যু + দ্ধ"
+    },
+    {
+      "id": "T4-022",
+      "tier": 4,
+      "category": "conjunct_db",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s",
+        "l",
+        "g",
+        "H",
+        "h"
+      ],
+      "expected": "উদ্ভব",
+      "expected_codepoints": [
+        "U+0989",
+        "U+09A6",
+        "U+09CD",
+        "U+09AD",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উদ্ভব",
+      "note": "উ + দ্ভ + ব"
+    },
+    {
+      "id": "T4-023",
+      "tier": 4,
+      "category": "conjunct_db",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "l",
+        "g",
+        "H",
+        "s",
+        "k"
+      ],
+      "expected": "অদ্ভুত",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09A6",
+        "U+09CD",
+        "U+09AD",
+        "U+09C1",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অদ্ভুত",
+      "note": "অ + দ্ভু + ত"
+    },
+    {
+      "id": "T4-024",
+      "tier": 4,
+      "category": "conjunct_ndh",
+      "kind": "sequence",
+      "keys": [
+        "h",
+        "b",
+        "g",
+        "L",
+        "s"
+      ],
+      "expected": "বন্ধু",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09A8",
+        "U+09CD",
+        "U+09A7",
+        "U+09C1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বন্ধু",
+      "note": "ব + ন্ধু"
+    },
+    {
+      "id": "T4-025",
+      "tier": 4,
+      "category": "conjunct_ndh",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "b",
+        "g",
+        "L",
+        "j",
+        "f",
+        "v"
+      ],
+      "expected": "অন্ধকার",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09A8",
+        "U+09CD",
+        "U+09A7",
+        "U+0995",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অন্ধকার",
+      "note": "অ + ন্ধ + কা + র"
+    },
+    {
+      "id": "T4-026",
+      "tier": 4,
+      "category": "conjunct_ndh",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "b",
+        "g",
+        "L",
+        "Z",
+        "f"
+      ],
+      "expected": "সন্ধ্যা",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09A8",
+        "U+09CD",
+        "U+09A7",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সন্ধ্যা",
+      "note": "স + ন্ধ্যা"
+    },
+    {
+      "id": "T4-027",
+      "tier": 4,
+      "category": "conjunct_bdh",
+      "kind": "sequence",
+      "keys": [
+        "V",
+        "h",
+        "g",
+        "L"
+      ],
+      "expected": "লব্ধ",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+09AC",
+        "U+09CD",
+        "U+09A7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লব্ধ",
+      "note": "ল + ব্ধ"
+    },
+    {
+      "id": "T4-028",
+      "tier": 4,
+      "category": "conjunct_bdh",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "g",
+        "k",
+        "h",
+        "g",
+        "L"
+      ],
+      "expected": "স্তব্ধ",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+09A4",
+        "U+09AC",
+        "U+09CD",
+        "U+09A7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্তব্ধ",
+      "note": "স্ত + ব্ধ"
+    },
+    {
+      "id": "T4-029",
+      "tier": 4,
+      "category": "conjunct_lk",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "s",
+        "V",
+        "g",
+        "j"
+      ],
+      "expected": "শুল্ক",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+09C1",
+        "U+09B2",
+        "U+09CD",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শুল্ক",
+      "note": "শু + ল্ক"
+    },
+    {
+      "id": "T4-030",
+      "tier": 4,
+      "category": "conjunct_st",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "n",
+        "g",
+        "t",
+        "M",
+        "b"
+      ],
+      "expected": "স্টেশন",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+099F",
+        "U+09C7",
+        "U+09B6",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্টেশন",
+      "note": "স্টে + শ + ন"
+    },
+    {
+      "id": "T4-031",
+      "tier": 4,
+      "category": "zwnj_explicit_halant",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "g",
+        "g",
+        "t"
+      ],
+      "expected": "স্‌ট",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+200C",
+        "U+099F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্‌ট",
+      "note": "Explicit hasanta + ZWNJ preventing স্ট ligature"
+    },
+    {
+      "id": "T4-032",
+      "tier": 4,
+      "category": "conjunct_nukta_halant",
+      "kind": "sequence",
+      "keys": [
+        "J",
+        "p",
+        "g",
+        "o"
+      ],
+      "expected": "খড়্গ",
+      "expected_codepoints": [
+        "U+0996",
+        "U+09DC",
+        "U+09CD",
+        "U+0997"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "খড়্গ",
+      "note": "ড় + ্ + গ must keep halant"
+    },
+    {
+      "id": "T4-033",
+      "tier": 4,
+      "category": "zwnj_explicit_halant",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "g",
+        "g",
+        "k"
+      ],
+      "expected": "ক্‌ত",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200C",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্‌ত",
+      "note": "Explicit hasanta + ZWNJ via g + g"
+    },
+    {
+      "id": "T4-034",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "V",
+        "j",
+        "g",
+        "N",
+        "g",
+        "m",
+        "D"
+      ],
+      "expected": "লক্ষ্মী",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AE",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লক্ষ্মী",
+      "note": "ল + ক্ষ্মী"
+    },
+    {
+      "id": "T4-035",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "S",
+        "j",
+        "g",
+        "N",
+        "g",
+        "m"
+      ],
+      "expected": "সূক্ষ্ম",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09C2",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সূক্ষ্ম",
+      "note": "সূ + ক্ষ্ম"
+    },
+    {
+      "id": "T4-036",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "w",
+        "j",
+        "g",
+        "N",
+        "g",
+        "m",
+        "f"
+      ],
+      "expected": "যক্ষ্মা",
+      "expected_codepoints": [
+        "U+09AF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AE",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "যক্ষ্মা",
+      "note": "য + ক্ষ্মা"
+    },
+    {
+      "id": "T4-037",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "g",
+        "h",
+        "f",
+        "k",
+        "b",
+        "g",
+        "k",
+        "z",
+        "Z"
+      ],
+      "expected": "স্বাতন্ত্র্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+09AC",
+        "U+09BE",
+        "U+09A4",
+        "U+09A8",
+        "U+09CD",
+        "U+09A4",
+        "U+09CD",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্বাতন্ত্র্য",
+      "note": "স্বা + ত + ন্ত্র্য"
+    },
+    {
+      "id": "T4-038",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "s",
+        "u",
+        "g",
+        "u",
+        "g",
+        "h",
+        "V"
+      ],
+      "expected": "উজ্জ্বল",
+      "expected_codepoints": [
+        "U+0989",
+        "U+099C",
+        "U+09CD",
+        "U+099C",
+        "U+09CD",
+        "U+09AC",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "উজ্জ্বল",
+      "note": "উ + জ্জ্ব + ল"
+    },
+    {
+      "id": "T4-039",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "z",
+        "f",
+        "u",
+        "g",
+        "u",
+        "g",
+        "h",
+        "V"
+      ],
+      "expected": "প্রোজ্জ্বল",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09CB",
+        "U+099C",
+        "U+09CD",
+        "U+099C",
+        "U+09CD",
+        "U+09AC",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রোজ্জ্বল",
+      "note": "প্রো + জ্জ্ব + ল"
+    },
+    {
+      "id": "T4-040",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "Q",
+        "n",
+        "g",
+        "j",
+        "a",
+        "d",
+        "k"
+      ],
+      "expected": "সংস্কৃতি",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0982",
+        "U+09B8",
+        "U+09CD",
+        "U+0995",
+        "U+09C3",
+        "U+09A4",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সংস্কৃতি",
+      "note": "সং + স্কৃ + তি"
+    },
+    {
+      "id": "T4-041",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "Q",
+        "d",
+        "M",
+        "g",
+        "V",
+        "N",
+        "g",
+        "t"
+      ],
+      "expected": "সংশ্লিষ্ট",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+0982",
+        "U+09B6",
+        "U+09CD",
+        "U+09B2",
+        "U+09BF",
+        "U+09B7",
+        "U+09CD",
+        "U+099F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সংশ্লিষ্ট",
+      "note": "সং + শ্লি + ষ্ট"
+    },
+    {
+      "id": "T4-042",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "H",
+        "Z",
+        "b",
+        "g",
+        "k",
+        "v",
+        "D",
+        "B"
+      ],
+      "expected": "অভ্যন্তরীণ",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09AD",
+        "U+09CD",
+        "U+09AF",
+        "U+09A8",
+        "U+09CD",
+        "U+09A4",
+        "U+09B0",
+        "U+09C0",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অভ্যন্তরীণ",
+      "note": "অ + ভ্য + ন্ত + রী + ণ"
+    },
+    {
+      "id": "T4-043",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "m",
+        "d",
+        "n",
+        "g",
+        "k",
+        "N",
+        "g",
+        "j"
+      ],
+      "expected": "মস্তিষ্ক",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09B8",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+09B7",
+        "U+09CD",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মস্তিষ্ক",
+      "note": "ম + স্তি + ষ্ক"
+    },
+    {
+      "id": "T4-044",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "h",
+        "d",
+        "M",
+        "N",
+        "g",
+        "t",
+        "Z"
+      ],
+      "expected": "বৈশিষ্ট্য",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09C8",
+        "U+09B6",
+        "U+09BF",
+        "U+09B7",
+        "U+09CD",
+        "U+099F",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বৈশিষ্ট্য",
+      "note": "বৈ + শি + ষ্ট্য"
+    },
+    {
+      "id": "T4-045",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "z",
+        "d",
+        "k",
+        "N",
+        "g",
+        "T",
+        "f",
+        "b"
+      ],
+      "expected": "প্রতিষ্ঠান",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09B0",
+        "U+09A4",
+        "U+09BF",
+        "U+09B7",
+        "U+09CD",
+        "U+09A0",
+        "U+09BE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "প্রতিষ্ঠান",
+      "note": "প্র + তি + ষ্ঠা + ন"
+    },
+    {
+      "id": "T4-046",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "d",
+        "n",
+        "g",
+        "k",
+        "k",
+        "g",
+        "h"
+      ],
+      "expected": "অস্তিত্ব",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09B8",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+09A4",
+        "U+09CD",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অস্তিত্ব",
+      "note": "অ + স্তি + ত্ব"
+    },
+    {
+      "id": "T4-047",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "g",
+        "h",
+        "f",
+        "n",
+        "g",
+        "K",
+        "Z"
+      ],
+      "expected": "স্বাস্থ্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CD",
+        "U+09AC",
+        "U+09BE",
+        "U+09B8",
+        "U+09CD",
+        "U+09A5",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "স্বাস্থ্য",
+      "note": "স্বা + স্থ্য"
+    },
+    {
+      "id": "T4-048",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "f",
+        "N",
+        "g",
+        "t",
+        "z",
+        "d",
+        "h",
+        "u",
+        "g",
+        "I",
+        "f",
+        "b"
+      ],
+      "expected": "রাষ্ট্রবিজ্ঞান",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+09BE",
+        "U+09B7",
+        "U+09CD",
+        "U+099F",
+        "U+09CD",
+        "U+09B0",
+        "U+09AC",
+        "U+09BF",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+09BE",
+        "U+09A8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "রাষ্ট্রবিজ্ঞান",
+      "note": "রা + ষ্ট্র + বি + জ্ঞা + ন"
+    },
+    {
+      "id": "T4-049",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "v",
+        "X",
+        "c",
+        "l",
+        "z",
+        "f",
+        "u",
+        "g",
+        "u",
+        "g",
+        "h",
+        "V"
+      ],
+      "expected": "রৌদ্রোজ্জ্বল",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+09CC",
+        "U+09A6",
+        "U+09CD",
+        "U+09B0",
+        "U+09CB",
+        "U+099C",
+        "U+09CD",
+        "U+099C",
+        "U+09CD",
+        "U+09AC",
+        "U+09B2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "রৌদ্রোজ্জ্বল",
+      "note": "রৌ + দ্রো + জ্জ্ব + ল"
+    },
+    {
+      "id": "T4-050",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "n",
+        "X",
+        "b",
+        "g",
+        "l",
+        "w",
+        "A"
+      ],
+      "expected": "সৌন্দর্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CC",
+        "U+09A8",
+        "U+09CD",
+        "U+09A6",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সৌন্দর্য",
+      "note": "সৌ + ন্দ + র্য"
+    },
+    {
+      "id": "T4-051",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "f",
+        "m",
+        "K",
+        "Z",
+        "A"
+      ],
+      "expected": "সামর্থ্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09BE",
+        "U+09AE",
+        "U+09B0",
+        "U+09CD",
+        "U+09A5",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সামর্থ্য",
+      "note": "সা + ম + র্থ্য"
+    },
+    {
+      "id": "T4-052",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "n",
+        "X",
+        "i",
+        "f",
+        "l",
+        "Z",
+        "A"
+      ],
+      "expected": "সৌহার্দ্য",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09CC",
+        "U+09B9",
+        "U+09BE",
+        "U+09B0",
+        "U+09CD",
+        "U+09A6",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সৌহার্দ্য",
+      "note": "সৌ + হা + র্দ্য"
+    },
+    {
+      "id": "T4-053",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        "h",
+        "d",
+        "y",
+        "k",
+        "z",
+        "Z"
+      ],
+      "expected": "বৈচিত্র্য",
+      "expected_codepoints": [
+        "U+09AC",
+        "U+09C8",
+        "U+099A",
+        "U+09BF",
+        "U+09A4",
+        "U+09CD",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "বৈচিত্র্য",
+      "note": "বৈ + চি + ত্র্য"
+    },
+    {
+      "id": "T4-054",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "C",
+        "M",
+        "g",
+        "h",
+        "w",
+        "A"
+      ],
+      "expected": "ঐশ্বর্য",
+      "expected_codepoints": [
+        "U+0990",
+        "U+09B6",
+        "U+09CD",
+        "U+09AC",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঐশ্বর্য",
+      "note": "ঐ + শ্ব + র্য"
+    },
+    {
+      "id": "T4-055",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "X",
+        "\\",
+        "n",
+        "s",
+        "j",
+        "Z"
+      ],
+      "expected": "ঔৎসুক্য",
+      "expected_codepoints": [
+        "U+0994",
+        "U+09CE",
+        "U+09B8",
+        "U+09C1",
+        "U+0995",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঔৎসুক্য",
+      "note": "ঔ + ৎ + সু + ক্য"
+    },
+    {
+      "id": "T4-056",
+      "tier": 4,
+      "category": "cluster_3c",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "g",
+        "N",
+        "d",
+        "k",
+        "z",
+        "W"
+      ],
+      "expected": "ক্ষত্রিয়",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09A4",
+        "U+09CD",
+        "U+09B0",
+        "U+09BF",
+        "U+09DF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্ষত্রিয়",
+      "note": "ক্ষ + ত্রি + য়"
+    },
+    {
+      "id": "T4-057",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "h",
+        "A",
+        "c",
+        "M",
+        "z",
+        "N",
+        "g",
+        "T"
+      ],
+      "expected": "সর্বশ্রেষ্ঠ",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09B0",
+        "U+09CD",
+        "U+09AC",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09B7",
+        "U+09CD",
+        "U+09A0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সর্বশ্রেষ্ঠ",
+      "note": "স + র্ব + শ্রে + ষ্ঠ"
+    },
+    {
+      "id": "T4-058",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "r",
+        "w",
+        "A",
+        "c",
+        "h",
+        "j",
+        "g",
+        "N",
+        "B"
+      ],
+      "expected": "পর্যবেক্ষণ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09B0",
+        "U+09CD",
+        "U+09AF",
+        "U+09AC",
+        "U+09C7",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09A3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পর্যবেক্ষণ",
+      "note": "প + র্য + বে + ক্ষ + ণ"
+    },
+    {
+      "id": "T4-059",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "L",
+        "A",
+        "y",
+        "b",
+        "g",
+        "l",
+        "z"
+      ],
+      "expected": "অর্ধচন্দ্র",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09B0",
+        "U+09CD",
+        "U+09A7",
+        "U+099A",
+        "U+09A8",
+        "U+09CD",
+        "U+09A6",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অর্ধচন্দ্র",
+      "note": "অ + র্ধ + চ + ন্দ্র"
+    },
+    {
+      "id": "T4-060",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "H",
+        "A",
+        "f",
+        "o",
+        "Z"
+      ],
+      "expected": "দুর্ভাগ্য",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+09B0",
+        "U+09CD",
+        "U+09AD",
+        "U+09BE",
+        "U+0997",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুর্ভাগ্য",
+      "note": "দু + র্ভা + গ্য"
+    },
+    {
+      "id": "T4-061",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "S",
+        "c",
+        "L",
+        "g",
+        "h",
+        "A"
+      ],
+      "expected": "ঊর্ধ্বে",
+      "expected_codepoints": [
+        "U+098A",
+        "U+09B0",
+        "U+09CD",
+        "U+09A7",
+        "U+09CD",
+        "U+09AC",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঊর্ধ্বে",
+      "note": "ঊ + র্ধ্বে"
+    },
+    {
+      "id": "T4-062",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "b",
+        "d",
+        "l",
+        "A",
+        "N",
+        "g",
+        "t"
+      ],
+      "expected": "নির্দিষ্ট",
+      "expected_codepoints": [
+        "U+09A8",
+        "U+09BF",
+        "U+09B0",
+        "U+09CD",
+        "U+09A6",
+        "U+09BF",
+        "U+09B7",
+        "U+09CD",
+        "U+099F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "নির্দিষ্ট",
+      "note": "নি + র্দি + ষ্ট"
+    },
+    {
+      "id": "T4-063",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "b",
+        "g",
+        "k",
+        "H",
+        "s",
+        "A",
+        "j",
+        "g",
+        "k"
+      ],
+      "expected": "অন্তর্ভুক্ত",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09A8",
+        "U+09CD",
+        "U+09A4",
+        "U+09B0",
+        "U+09CD",
+        "U+09AD",
+        "U+09C1",
+        "U+0995",
+        "U+09CD",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অন্তর্ভুক্ত",
+      "note": "অ + ন্ত + র্ভু + ক্ত"
+    },
+    {
+      "id": "T4-064",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "l",
+        "s",
+        "d",
+        "H",
+        "A",
+        "j",
+        "g",
+        "N"
+      ],
+      "expected": "দুর্ভিক্ষ",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C1",
+        "U+09B0",
+        "U+09CD",
+        "U+09AD",
+        "U+09BF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দুর্ভিক্ষ",
+      "note": "দু + র্ভি + ক্ষ"
+    },
+    {
+      "id": "T4-065",
+      "tier": 4,
+      "category": "reph_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "F",
+        "b",
+        "g",
+        "k",
+        "o",
+        "A",
+        "k"
+      ],
+      "expected": "অন্তর্গত",
+      "expected_codepoints": [
+        "U+0985",
+        "U+09A8",
+        "U+09CD",
+        "U+09A4",
+        "U+09B0",
+        "U+09CD",
+        "U+0997",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "অন্তর্গত",
+      "note": "অ + ন্ত + র্গ + ত"
+    },
+    {
+      "id": "T4-066",
+      "tier": 4,
+      "category": "zwj_ra_japhala",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "Z",
+        "f",
+        "h"
+      ],
+      "expected": "র‍্যাব",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AC"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "র‌্যাব",
+      "note": "র + ZWJ + ্ + য + া + ব"
+    },
+    {
+      "id": "T4-067",
+      "tier": 4,
+      "category": "zwj_ra_japhala",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "Z",
+        "f",
+        "q",
+        "g",
+        "j"
+      ],
+      "expected": "র‍্যাঙ্ক",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+0999",
+        "U+09CD",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "র‌্যাঙ্ক",
+      "note": "র + ZWJ + ্ + য + া + ঙ + ্ + ক"
+    },
+    {
+      "id": "T4-068",
+      "tier": 4,
+      "category": "zwj_ra_japhala",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "Z",
+        "f",
+        "d",
+        "V"
+      ],
+      "expected": "র‍্যালি",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09B2",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "র‌্যালি",
+      "note": "র + ZWJ + ্ + য + া + লি"
+    },
+    {
+      "id": "T4-069",
+      "tier": 4,
+      "category": "zwj_ra_japhala",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "Z",
+        "f",
+        "m"
+      ],
+      "expected": "র‍্যাম",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "র‌্যাম",
+      "note": "র + ZWJ + ্ + য + া + ম"
+    },
+    {
+      "id": "T4-070",
+      "tier": 4,
+      "category": "zwj_ra_japhala",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "v",
+        "Z"
+      ],
+      "expected": "র‍্যে",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ে র‌্যে",
+      "note": "ে + র + ্য -> র + ZWJ + ্ + য + ে"
+    },
+    {
+      "id": "T5-001",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "<BS>",
+        "j"
+      ],
+      "expected": "ক",
+      "expected_codepoints": [
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক",
+      "note": "BS deletes pending pre-kar ি cleanly"
+    },
+    {
+      "id": "T5-002",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "<BS>",
+        "C",
+        "j"
+      ],
+      "expected": "কৈ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C8"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কৈ",
+      "note": "BS deletes pending ে before ৈক"
+    },
+    {
+      "id": "T5-003",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "j",
+        "<BS>",
+        "V"
+      ],
+      "expected": "লি",
+      "expected_codepoints": [
+        "U+09B2",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "লি",
+      "note": "BS deletes ক keeping pending ি, then ল -> লি"
+    },
+    {
+      "id": "T5-004",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "j",
+        "g",
+        "<BS>"
+      ],
+      "expected": "কি",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কি",
+      "note": "BS deletes ্ from ক্ restoring কি"
+    },
+    {
+      "id": "T5-005",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "j",
+        "g",
+        "k",
+        "<BS>",
+        "N"
+      ],
+      "expected": "ক্ষি",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্ষি",
+      "note": "BS deletes ত from ক্তি -> ক্, then ষ -> ক্ষি"
+    },
+    {
+      "id": "T5-006",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "f",
+        "<BS>"
+      ],
+      "expected": "পে",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পে",
+      "note": "BS deletes া from split kar পো restoring পে"
+    },
+    {
+      "id": "T5-007",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "X",
+        "<BS>",
+        "f"
+      ],
+      "expected": "পো",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পো",
+      "note": "BS deletes ৗ from পৌ -> পে, then া -> পো"
+    },
+    {
+      "id": "T5-008",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "v",
+        "Z",
+        "<BS>",
+        "f"
+      ],
+      "expected": "রা",
+      "expected_codepoints": [
+        "U+09B0",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "রা",
+      "note": "BS deletes ্য+ZWJ from র‍্য -> র, then া -> রা"
+    },
+    {
+      "id": "T5-009",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "m",
+        "A",
+        "<BS>",
+        "f"
+      ],
+      "expected": "কমা",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09AE",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কমা",
+      "note": "BS removes Reph from র্ম -> ম, then া -> কমা"
+    },
+    {
+      "id": "T5-010",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "g",
+        "g",
+        "<BS>",
+        "k"
+      ],
+      "expected": "ক্ত",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্ত",
+      "note": "BS deletes second g from ক্‌ -> ক্, then ত -> ক্ত"
+    },
+    {
+      "id": "T5-011",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "&",
+        "<BS>",
+        "f"
+      ],
+      "expected": "পো",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CB"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পো",
+      "note": "BS deletes ঁ from পেঁ -> পে, then া -> পো"
+    },
+    {
+      "id": "T5-012",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "s",
+        "z",
+        "<BS>",
+        "<BS>",
+        "D"
+      ],
+      "expected": "কী",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কী",
+      "note": "BS deletes ্র then ু -> ক, then ী -> কী"
+    },
+    {
+      "id": "T5-013",
+      "tier": 5,
+      "category": "backspace_preedit",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "<BS>",
+        "m"
+      ],
+      "expected": "ম",
+      "expected_codepoints": [
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ম",
+      "note": "BS deletes single consonant ক -> empty, then ম"
+    },
+    {
+      "id": "T5-014",
+      "tier": 5,
+      "category": "backspace_empty",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "<BS>"
+      ],
+      "expected": "",
+      "expected_codepoints": [],
+      "expected_ic2": null,
+      "expect_passthrough": true,
+      "sim_expected": "",
+      "note": "BS on empty preedit returns Passthrough"
+    },
+    {
+      "id": "T5-015",
+      "tier": 5,
+      "category": "sentence",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "f",
+        "d",
+        "m",
+        " ",
+        "h",
+        "f",
+        "Q",
+        "V",
+        "f",
+        "W",
+        " ",
+        "o",
+        "f",
+        "b",
+        " ",
+        "o",
+        "f",
+        "g",
+        "d",
+        "G"
+      ],
+      "expected": "আমি বাংলায় গান গাই।",
+      "expected_codepoints": [
+        "U+0986",
+        "U+09AE",
+        "U+09BF",
+        "U+0020",
+        "U+09AC",
+        "U+09BE",
+        "U+0982",
+        "U+09B2",
+        "U+09BE",
+        "U+09DF",
+        "U+0020",
+        "U+0997",
+        "U+09BE",
+        "U+09A8",
+        "U+0020",
+        "U+0997",
+        "U+09BE",
+        "U+0987",
+        "U+0964"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আমি বাংলায় গান গাই।",
+      "note": "Full sentence with Dari"
+    },
+    {
+      "id": "T5-016",
+      "tier": 5,
+      "category": "sentence",
+      "kind": "sequence",
+      "keys": [
+        "n",
+        "h",
+        "A",
+        "c",
+        "M",
+        "z",
+        "N",
+        "g",
+        "T",
+        " ",
+        "v",
+        "Z",
+        "f",
+        "h",
+        " ",
+        "x",
+        " ",
+        "n",
+        "Q",
+        "n",
+        "g",
+        "j",
+        "a",
+        "d",
+        "k",
+        "G"
+      ],
+      "expected": "সর্বশ্রেষ্ঠ র‍্যাব ও সংস্কৃতি।",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09B0",
+        "U+09CD",
+        "U+09AC",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09B7",
+        "U+09CD",
+        "U+09A0",
+        "U+0020",
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AC",
+        "U+0020",
+        "U+0993",
+        "U+0020",
+        "U+09B8",
+        "U+0982",
+        "U+09B8",
+        "U+09CD",
+        "U+0995",
+        "U+09C3",
+        "U+09A4",
+        "U+09BF",
+        "U+0964"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সর্বশ্রেষ্ঠ র‌্যাব ও সংস্কৃতি।",
+      "note": "Sentence with reph+conjunct+ZWJ+Dari"
+    },
+    {
+      "id": "T5-017",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "d",
+        "j",
+        "g",
+        "k",
+        ","
+      ],
+      "expected": "শক্তি,",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+0995",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+002C"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শক্তি,",
+      "note": "Comma right after active preedit"
+    },
+    {
+      "id": "T5-018",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "m",
+        "A",
+        "!"
+      ],
+      "expected": "কর্ম!",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09B0",
+        "U+09CD",
+        "U+09AE",
+        "U+0021"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কর্ম!",
+      "note": "Exclamation right after reph"
+    },
+    {
+      "id": "T5-019",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "&",
+        "X",
+        "?"
+      ],
+      "expected": "পৌঁ?",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CC",
+        "U+0981",
+        "U+003F"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পৌঁ?",
+      "note": "Question mark right after split-kar+bindu"
+    },
+    {
+      "id": "T5-020",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "l",
+        "g",
+        "d",
+        "G"
+      ],
+      "expected": "দেই।",
+      "expected_codepoints": [
+        "U+09A6",
+        "U+09C7",
+        "U+0987",
+        "U+0964"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "দেই।",
+      "note": "Dari right after vowel-resolved cluster"
+    },
+    {
+      "id": "T5-021",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "(",
+        "j",
+        ")",
+        " ",
+        "[",
+        "J",
+        "]"
+      ],
+      "expected": "(ক) [খ]",
+      "expected_codepoints": [
+        "U+0028",
+        "U+0995",
+        "U+0029",
+        "U+0020",
+        "U+005B",
+        "U+0996",
+        "U+005D"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "(ক) [খ]",
+      "note": "ASCII brackets around syllables"
+    },
+    {
+      "id": "T5-022",
+      "tier": 5,
+      "category": "punct_boundary",
+      "kind": "sequence",
+      "keys": [
+        "1",
+        "0",
+        ".",
+        "5",
+        "0"
+      ],
+      "expected": "১০.৫০",
+      "expected_codepoints": [
+        "U+09E7",
+        "U+09E6",
+        "U+002E",
+        "U+09EB",
+        "U+09E6"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "১০.৫০",
+      "note": "Unmapped decimal period between Bengali digits"
+    },
+    {
+      "id": "T5-023",
+      "tier": 5,
+      "category": "boundary_tab",
+      "kind": "sequence",
+      "keys": [
+        "M",
+        "d",
+        "j",
+        "g",
+        "k",
+        "<TAB>",
+        "v",
+        "f",
+        "k"
+      ],
+      "expected": "শক্তি\tরাত",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+0995",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+0009",
+        "U+09B0",
+        "U+09BE",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শক্তি\tরাত",
+      "note": "Tab commits active preedit with tab"
+    },
+    {
+      "id": "T5-024",
+      "tier": 5,
+      "category": "boundary_enter",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "M",
+        "d",
+        "j",
+        "g",
+        "k",
+        "<ENTER>"
+      ],
+      "expected": "শক্তি",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+0995",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শক্তি",
+      "note": "Enter commits active preedit cleanly"
+    },
+    {
+      "id": "T5-025",
+      "tier": 5,
+      "category": "boundary_esc",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "d",
+        "j",
+        "g",
+        "<ESC>",
+        "m",
+        "f"
+      ],
+      "expected": "মা",
+      "expected_codepoints": [
+        "U+09AE",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "মা",
+      "note": "Escape cancels active preedit completely"
+    },
+    {
+      "id": "T5-026",
+      "tier": 5,
+      "category": "rapid_words",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "f",
+        " ",
+        "c",
+        "j",
+        "f",
+        " ",
+        "g",
+        "f",
+        "m",
+        "f",
+        "v"
+      ],
+      "expected": "কা কো আমার",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+0020",
+        "U+0995",
+        "U+09CB",
+        "U+0020",
+        "U+0986",
+        "U+09AE",
+        "U+09BE",
+        "U+09B0"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কা কো আমার",
+      "note": "Rapid multi-word transitions"
+    },
+    {
+      "id": "T5-027",
+      "tier": 5,
+      "category": "smart_quotes",
+      "kind": "sequence",
+      "keys": [
+        " ",
+        "\"",
+        "j",
+        "V",
+        "m",
+        "\""
+      ],
+      "expected": " “কলম”",
+      "expected_codepoints": [
+        "U+0020",
+        "U+201C",
+        "U+0995",
+        "U+09B2",
+        "U+09AE",
+        "U+201D"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": " “কলম”",
+      "note": "Smart opening double quote after space"
+    },
+    {
+      "id": "T5-028",
+      "tier": 5,
+      "category": "smart_quotes",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "f",
+        " ",
+        "'",
+        "j",
+        "f",
+        "'"
+      ],
+      "expected": "কা ‘কা’",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+0020",
+        "U+2018",
+        "U+0995",
+        "U+09BE",
+        "U+2019"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কা ‘কা’",
+      "note": "Smart single quotes after space"
+    },
+    {
+      "id": "T5-029",
+      "tier": 5,
+      "category": "double_halant",
+      "kind": "sequence",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expected": "্‌",
+      "expected_codepoints": [
+        "U+09CD",
+        "U+200C"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "্‌",
+      "note": "Double g produces explicit hasanta + ZWNJ"
+    },
+    {
+      "id": "T5-030",
+      "tier": 5,
+      "category": "orphan_kar",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        " "
+      ],
+      "expected": "ি ",
+      "expected_codepoints": [
+        "U+09BF",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": " ি",
+      "note": "Orphaned ি flushed on space (clean Wayland boundary)"
+    },
+    {
+      "id": "T5-031",
+      "tier": 5,
+      "category": "orphan_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        " "
+      ],
+      "expected": "ে ",
+      "expected_codepoints": [
+        "U+09C7",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": " ে",
+      "note": "Orphaned ে flushed on space (clean Wayland boundary)"
+    },
+    {
+      "id": "T5-032",
+      "tier": 5,
+      "category": "orphan_kar",
+      "kind": "sequence",
+      "keys": [
+        "C",
+        " "
+      ],
+      "expected": "ৈ ",
+      "expected_codepoints": [
+        "U+09C8",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": " ৈ",
+      "note": "Orphaned ৈ flushed on space (clean Wayland boundary)"
+    },
+    {
+      "id": "T5-033",
+      "tier": 5,
+      "category": "double_pre_kar",
+      "kind": "sequence",
+      "keys": [
+        "d",
+        "c",
+        "j"
+      ],
+      "expected": "িকে",
+      "expected_codepoints": [
+        "U+09BF",
+        "U+0995",
+        "U+09C7"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কে",
+      "note": "Two pre-kars in a row: flushes ি then holds ে for কে"
+    },
+    {
+      "id": "T5-034",
+      "tier": 5,
+      "category": "double_pre_kar",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "d",
+        "j"
+      ],
+      "expected": "েকি",
+      "expected_codepoints": [
+        "U+09C7",
+        "U+0995",
+        "U+09BF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কি",
+      "note": "Two pre-kars in a row: flushes ে then holds ি for কি"
+    },
+    {
+      "id": "T5-035",
+      "tier": 5,
+      "category": "pre_bindu_split_o",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "&",
+        "f"
+      ],
+      "expected": "পোঁ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CB",
+        "U+0981"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পোঁ",
+      "note": "Bijoy 52 canonical: ে + প + ঁ + া -> পোঁ (<Seq>েঁা</Seq>)"
+    },
+    {
+      "id": "T5-036",
+      "tier": 5,
+      "category": "pre_bindu_split_ou",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "r",
+        "&",
+        "X"
+      ],
+      "expected": "পৌঁ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CC",
+        "U+0981"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "পৌঁ",
+      "note": "Bijoy 52 canonical: ে + প + ঁ + ৗ -> পৌঁ (<Seq>েঁৗ</Seq>)"
+    },
+    {
+      "id": "T5-037",
+      "tier": 5,
+      "category": "pre_bindu_conjunct",
+      "kind": "sequence",
+      "keys": [
+        "c",
+        "&",
+        "r",
+        "g",
+        "l"
+      ],
+      "expected": "প্দেঁ",
+      "expected_codepoints": [
+        "U+09AA",
+        "U+09CD",
+        "U+09A6",
+        "U+09C7",
+        "U+0981"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ঁেপ্দ",
+      "note": "Defensive bindu between ে and conjunct প্দ"
+    },
+    {
+      "id": "T5-038",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "s",
+        "z"
+      ],
+      "expected": "ক্রু",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B0",
+        "U+09C1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্রু",
+      "note": "ু + ্র -> ্রু inversion"
+    },
+    {
+      "id": "T5-039",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "S",
+        "z"
+      ],
+      "expected": "ক্রূ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B0",
+        "U+09C2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্রূ",
+      "note": "ূ + ্র -> ্রূ inversion"
+    },
+    {
+      "id": "T5-040",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "a",
+        "z"
+      ],
+      "expected": "ক্রৃ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B0",
+        "U+09C3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্রৃ",
+      "note": "ৃ + ্র -> ্রৃ inversion"
+    },
+    {
+      "id": "T5-041",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "s",
+        "Z"
+      ],
+      "expected": "ক্যু",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+09C1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্যু",
+      "note": "ু + ্য -> ্যু inversion"
+    },
+    {
+      "id": "T5-042",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "S",
+        "Z"
+      ],
+      "expected": "ক্যূ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+09C2"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্যূ",
+      "note": "ূ + ্য -> ্যূ inversion"
+    },
+    {
+      "id": "T5-043",
+      "tier": 5,
+      "category": "kar_phola_inv",
+      "kind": "sequence",
+      "keys": [
+        "j",
+        "a",
+        "Z"
+      ],
+      "expected": "ক্যৃ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+09C3"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্যৃ",
+      "note": "ৃ + ্য -> ্যৃ inversion"
+    },
+    {
+      "id": "T5-044",
+      "tier": 5,
+      "category": "shift_symbols",
+      "kind": "sequence",
+      "keys": [
+        "@",
+        "^",
+        "_"
+      ],
+      "expected": "৥঳Ñ",
+      "expected_codepoints": [
+        "U+09E5",
+        "U+09B3",
+        "U+00D1"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "৥঳Ñ",
+      "note": "Bijoy Shift+2, Shift+6, Shift+- mappings"
+    },
+    {
+      "id": "T5-045",
+      "tier": 5,
+      "category": "lifecycle_focus",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "d",
+        "j",
+        "g",
+        "EVENT:focusOut",
+        "k"
+      ],
+      "expected": "ত",
+      "expected_codepoints": [
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ত",
+      "note": "focusOut resets preedit without leaking"
+    },
+    {
+      "id": "T5-046",
+      "tier": 5,
+      "category": "lifecycle_reset",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "c",
+        "r",
+        "EVENT:reset",
+        "f"
+      ],
+      "expected": "া",
+      "expected_codepoints": [
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "া",
+      "note": "reset clears পে so f emits া not ো"
+    },
+    {
+      "id": "T5-047",
+      "tier": 5,
+      "category": "lifecycle_reset",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "v",
+        "EVENT:reset",
+        "Z"
+      ],
+      "expected": "্য",
+      "expected_codepoints": [
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "্য",
+      "note": "reset clears র Xtra so Z emits ্য not র‍্য"
+    },
+    {
+      "id": "T5-048",
+      "tier": 5,
+      "category": "nav_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "M",
+        "d",
+        "j",
+        "g",
+        "k",
+        "NAV:Left",
+        "m"
+      ],
+      "expected": "শক্তিম",
+      "expected_codepoints": [
+        "U+09B6",
+        "U+0995",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "শক্তিম",
+      "note": "Navigation Left flushes active preedit before passthrough"
+    },
+    {
+      "id": "T5-049",
+      "tier": 5,
+      "category": "nav_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "d",
+        "NAV:Right",
+        "j"
+      ],
+      "expected": "িক",
+      "expected_codepoints": [
+        "U+09BF",
+        "U+0995"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "িক",
+      "note": "Navigation Right flushes pending ি before passthrough"
+    },
+    {
+      "id": "T5-050",
+      "tier": 5,
+      "category": "nav_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "c",
+        "j",
+        "NAV:Home",
+        "f"
+      ],
+      "expected": "কো",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09C7",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কো",
+      "note": "Navigation Home flushes কে before passthrough"
+    },
+    {
+      "id": "T5-051",
+      "tier": 5,
+      "category": "nav_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "j",
+        "g",
+        "NAV:End",
+        "f"
+      ],
+      "expected": "ক্া",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09BE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ক্া",
+      "note": "Navigation End flushes ক্ before passthrough"
+    },
+    {
+      "id": "T5-052",
+      "tier": 5,
+      "category": "chord_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "d",
+        "j",
+        "CHORD:Ctrl+a",
+        "k"
+      ],
+      "expected": "কিত",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09BF",
+        "U+09A4"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কিত",
+      "note": "Ctrl+A flushes কি cleanly and passes chord through"
+    },
+    {
+      "id": "T5-053",
+      "tier": 5,
+      "category": "chord_flush",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "j",
+        "m",
+        "CHORD:Ctrl+c",
+        "A"
+      ],
+      "expected": "কমর্",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09AE",
+        "U+09B0",
+        "U+09CD"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "কমর্",
+      "note": "Ctrl+C flushes ম cleanly before passthrough"
+    },
+    {
+      "id": "T5-054",
+      "tier": 5,
+      "category": "multi_ic_isolation",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "IC1:d",
+        "IC1:j",
+        "IC2:m",
+        "IC2:f",
+        "IC1:g",
+        "IC1:k",
+        "IC1: ",
+        "IC2: "
+      ],
+      "expected": "ক্তি ",
+      "expected_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09A4",
+        "U+09BF",
+        "U+0020"
+      ],
+      "expected_ic2": "মা ",
+      "expect_passthrough": false,
+      "sim_expected": "ক্তি ",
+      "note": "Independent Fcitx5 InputContexts never bleed state"
+    },
+    {
+      "id": "T5-055",
+      "tier": 5,
+      "category": "deactivate_activate",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "d",
+        "j",
+        "g",
+        "k",
+        "EVENT:deactivate",
+        "EVENT:activate",
+        "m"
+      ],
+      "expected": "ম",
+      "expected_codepoints": [
+        "U+09AE"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "ম",
+      "note": "Deactivate/activate clears preedit without duplicate commit"
+    },
+    {
+      "id": "T5-056",
+      "tier": 5,
+      "category": "mode_switch",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "EVENT:mode_phonetic",
+        "a",
+        "m",
+        "i",
+        " ",
+        "EVENT:mode_bangla",
+        "g",
+        "f",
+        "d",
+        "m",
+        " "
+      ],
+      "expected": "আমি আমি ",
+      "expected_codepoints": [
+        "U+0986",
+        "U+09AE",
+        "U+09BF",
+        "U+0020",
+        "U+0986",
+        "U+09AE",
+        "U+09BF",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আমি আমি ",
+      "note": "Clean switch Phonetic -> Bijoy 52"
+    },
+    {
+      "id": "T5-057",
+      "tier": 5,
+      "category": "zero_backspace_invariant",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "g",
+        "f",
+        "d",
+        "m",
+        " "
+      ],
+      "expected": "আমি ",
+      "expected_codepoints": [
+        "U+0986",
+        "U+09AE",
+        "U+09BF",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "আমি ",
+      "note": "Zero BORNO_ACTION_REPLACE / zero backspaces emitted"
+    },
+    {
+      "id": "T5-058",
+      "tier": 5,
+      "category": "zero_backspace_invariant",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "n",
+        "h",
+        "A",
+        "c",
+        "M",
+        "z",
+        "N",
+        "g",
+        "T",
+        " "
+      ],
+      "expected": "সর্বশ্রেষ্ঠ ",
+      "expected_codepoints": [
+        "U+09B8",
+        "U+09B0",
+        "U+09CD",
+        "U+09AC",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0",
+        "U+09C7",
+        "U+09B7",
+        "U+09CD",
+        "U+09A0",
+        "U+0020"
+      ],
+      "expected_ic2": null,
+      "expect_passthrough": false,
+      "sim_expected": "সর্বশ্রেষ্ঠ ",
+      "note": "Zero backspaces on complex Reph+conjunct word"
+    },
+    {
+      "id": "T5-059",
+      "tier": 5,
+      "category": "empty_enter_passthrough",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "<ENTER>"
+      ],
+      "expected": "",
+      "expected_codepoints": [],
+      "expected_ic2": null,
+      "expect_passthrough": true,
+      "sim_expected": "",
+      "note": "Enter on empty preedit passes through"
+    },
+    {
+      "id": "T5-060",
+      "tier": 5,
+      "category": "empty_esc_passthrough",
+      "kind": "fsm_lifecycle",
+      "keys": [
+        "<ESC>"
+      ],
+      "expected": "",
+      "expected_codepoints": [],
+      "expected_ic2": null,
+      "expect_passthrough": true,
+      "sim_expected": "",
+      "note": "Escape on empty preedit passes through"
+    }
+  ]
+}
