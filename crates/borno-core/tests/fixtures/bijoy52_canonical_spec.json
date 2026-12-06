@@ -1,0 +1,1179 @@
+{
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "executable": {
+      "path": "C:\\Program Files (x86)\\Ananda Computers\\BijoyBayanno\\BijoyBayanno.exe",
+      "sha256": "e965eee14f02db4129faab6e02a3978ffcad934c6e2e44f187381dd093ce7437",
+      "assembly_name": "BijoyBayanno",
+      "assembly_version": "1.0.0.2",
+      "runtime_version": "v2.0.50727",
+      "entry_method": "BijoyBayanno.modKeyboard::IsHooked (0x0600024c)",
+      "layout_loader": "BijoyBayanno.clsLayouts::Init (0x06000030)"
+    },
+    "unicode_layout_xml": {
+      "path": "C:\\Program Files (x86)\\Ananda Computers\\BijoyBayanno\\Layouts\\03 Unicode.xml",
+      "sha256": "71667742faa63e00c4a263a3bcc0e884330aed936aa2574574054d8417396696",
+      "layout_name": "Unicode",
+      "icon_name": "Unicode",
+      "shortcut": {
+        "alt": true,
+        "ctrl": true,
+        "shift": false,
+        "vk_code": 86,
+        "key_char": "v"
+      }
+    }
+  },
+  "fsm_state_variables_extracted_from_cil": {
+    "Que": "Sliding 20-char UTF-16 history window (Right(Que & s, 20)); initialized to U+2660 x 20 on layout activation; U+2660 appended on VK_BACK, '\\r\\n' on VK_RETURN.",
+    "delayKey": "Boolean indicating a buffered pre-base kar (Delay) is awaiting emission.",
+    "delayTimer": "Integer countdown: Delay sets 5 (and decrements to 4 on next mapped char -> triggers emission when delayKey && delayTimer == 4); DeInc1 sets 4+1=5 when !delayKey && delayTimer==4; DeInc2 sets 4+2=6 when !delayKey && delayTimer==4.",
+    "delayOut": "Buffered pre-base kar string ('ি', 'ে', or 'ৈ').",
+    "lastDelayOut": "Previous delayOut saved when a second Delay key fires at delayTimer==5.",
+    "flagLeft": "Shift-branch temporary flag set during MoveL (Shift+A = 'র্') so Que swaps 'র্' left of previous 2 chars while SendInput sends VK_LEFT, 'র্', VK_RIGHT."
+  },
+  "option_semantics_extracted_from_cil": {
+    "Delay": {
+      "keys": [
+        "d (normal='ি')",
+        "c (normal='ে')",
+        "C (shift='ৈ')"
+      ],
+      "behavior": "If delayTimer==5, saves delayOut into lastDelayOut. Sets delayKey=True, delayTimer=5, delayOut=char, ReQue(char), eats keystroke without immediate output. Emits delayOut when delayTimer reaches 4 (or flushes on Juk resolution)."
+    },
+    "DeInc1": {
+      "keys": [
+        "z (normal='্র')",
+        "Z (shift='্য')"
+      ],
+      "behavior": "If !delayKey && delayTimer==4 (pre-kar was just emitted after consonant), sets delayKey=True, delayTimer=4+1=5, deletes emitted pre-kar (1 BS), emits phola, decrements delayTimer->4, re-emits delayOut after phola."
+    },
+    "DeInc2": {
+      "keys": [
+        "g (normal='্')"
+      ],
+      "behavior": "If !delayKey && delayTimer==4 (pre-kar was just emitted after consonant), sets delayKey=True, delayTimer=4+2=6, deletes emitted pre-kar (1 BS), emits '্', decrements delayTimer->5 (holds pre-kar across next consonant until consonant decrements delayTimer->4)."
+    },
+    "MoveL": {
+      "keys": [
+        "A (shift='র্')"
+      ],
+      "behavior": "Reph: sends VK_LEFT (moves before preceding consonant/cluster), emits 'র্', sends VK_RIGHT. In Zero-Backspace Syllable Preedit FSM, prepends 'র্' before the current syllable's onset consonant cluster."
+    },
+    "Xtra": {
+      "keys": [
+        "v (normal='র')"
+      ],
+      "behavior": "Emits 'র' and appends U+200C (ZWNJ) to Que so subsequent '্য' matches <Seq>র\\u200C্য</Seq> instead of forming reph+ya."
+    }
+  },
+  "canonical_unicode_notes": {
+    "ra_japhala_joiner": {
+      "xml_03_unicode_literal": "U+09B0 U+200C U+09CD U+09AF (uses ZWNJ U+200C)",
+      "unicode_5_0_canonical_and_linux_harfbuzz": "U+09B0 U+200D U+09CD U+09AF (uses ZWJ U+200D; HarfBuzz keeps single syllable cluster=0 whereas U+200C splits cluster)",
+      "re_ye_xml_quirk": "03 Unicode.xml lines 313-319 (<Seq>র\\u200Cে্য</Seq> -> <Out> র\\u200C্যে</Out>) include an accidental leading space U+0020 compensating for an off-by-one Backspace count in IsHooked when Que contained both U+200C and delayed 'ে'. A Zero-Backspace FSM must NOT emit the spurious leading space."
+    },
+    "explicit_hasanta": "U+09CD U+200C via g + g (<Seq>্্</Seq> -> <Out>্\\u200C</Out>).",
+    "dari_codepoint": "Shift+G emits U+0964 (Devanagari Danda '।'); period '.' (VK 190) is unmapped passthrough '.'.",
+    "au_length_mark": "Shift+X emits U+09D7 ('ৗ'), combining with delayed 'ে' -> 'ৌ' (U+09CC) or '্' -> 'ঔ' (U+0994)."
+  },
+  "keys": [
+    {
+      "vk_code": 32,
+      "vk_name": "VK_SPACE",
+      "key_char": " ",
+      "normal": " ",
+      "normal_codepoints": [
+        "U+0020"
+      ],
+      "normal_option": null,
+      "shift": " ",
+      "shift_codepoints": [
+        "U+0020"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 222,
+      "vk_name": "VK_OEM_7",
+      "key_char": "'",
+      "normal": "’",
+      "normal_codepoints": [
+        "U+2019"
+      ],
+      "normal_option": null,
+      "shift": "”",
+      "shift_codepoints": [
+        "U+201D"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 220,
+      "vk_name": "VK_OEM_5",
+      "key_char": "\\",
+      "normal": "ৎ",
+      "normal_codepoints": [
+        "U+09CE"
+      ],
+      "normal_option": null,
+      "shift": "ঃ",
+      "shift_codepoints": [
+        "U+0983"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 189,
+      "vk_name": "VK_OEM_MINUS",
+      "key_char": "-",
+      "normal": "-",
+      "normal_codepoints": [
+        "U+002D"
+      ],
+      "normal_option": null,
+      "shift": "Ñ",
+      "shift_codepoints": [
+        "U+00D1"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 192,
+      "vk_name": "VK_OEM_3",
+      "key_char": "`",
+      "normal": "‘",
+      "normal_codepoints": [
+        "U+2018"
+      ],
+      "normal_option": null,
+      "shift": "“",
+      "shift_codepoints": [
+        "U+201C"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 48,
+      "vk_name": "VK_0",
+      "key_char": "0",
+      "normal": "০",
+      "normal_codepoints": [
+        "U+09E6"
+      ],
+      "normal_option": null,
+      "shift": ")",
+      "shift_codepoints": [
+        "U+0029"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 57,
+      "vk_name": "VK_9",
+      "key_char": "9",
+      "normal": "৯",
+      "normal_codepoints": [
+        "U+09EF"
+      ],
+      "normal_option": null,
+      "shift": "(",
+      "shift_codepoints": [
+        "U+0028"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 56,
+      "vk_name": "VK_8",
+      "key_char": "8",
+      "normal": "৮",
+      "normal_codepoints": [
+        "U+09EE"
+      ],
+      "normal_option": null,
+      "shift": "*",
+      "shift_codepoints": [
+        "U+002A"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 55,
+      "vk_name": "VK_7",
+      "key_char": "7",
+      "normal": "৭",
+      "normal_codepoints": [
+        "U+09ED"
+      ],
+      "normal_option": null,
+      "shift": "ঁ",
+      "shift_codepoints": [
+        "U+0981"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 54,
+      "vk_name": "VK_6",
+      "key_char": "6",
+      "normal": "৬",
+      "normal_codepoints": [
+        "U+09EC"
+      ],
+      "normal_option": null,
+      "shift": "঳",
+      "shift_codepoints": [
+        "U+09B3"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 53,
+      "vk_name": "VK_5",
+      "key_char": "5",
+      "normal": "৫",
+      "normal_codepoints": [
+        "U+09EB"
+      ],
+      "normal_option": null,
+      "shift": "%",
+      "shift_codepoints": [
+        "U+0025"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 52,
+      "vk_name": "VK_4",
+      "key_char": "4",
+      "normal": "৪",
+      "normal_codepoints": [
+        "U+09EA"
+      ],
+      "normal_option": null,
+      "shift": "৳",
+      "shift_codepoints": [
+        "U+09F3"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 51,
+      "vk_name": "VK_3",
+      "key_char": "3",
+      "normal": "৩",
+      "normal_codepoints": [
+        "U+09E9"
+      ],
+      "normal_option": null,
+      "shift": "#",
+      "shift_codepoints": [
+        "U+0023"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 50,
+      "vk_name": "VK_2",
+      "key_char": "2",
+      "normal": "২",
+      "normal_codepoints": [
+        "U+09E8"
+      ],
+      "normal_option": null,
+      "shift": "৥",
+      "shift_codepoints": [
+        "U+09E5"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 49,
+      "vk_name": "VK_1",
+      "key_char": "1",
+      "normal": "১",
+      "normal_codepoints": [
+        "U+09E7"
+      ],
+      "normal_option": null,
+      "shift": "!",
+      "shift_codepoints": [
+        "U+0021"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 80,
+      "vk_name": "VK_P",
+      "key_char": "p",
+      "normal": "ড়",
+      "normal_codepoints": [
+        "U+09DC"
+      ],
+      "normal_option": null,
+      "shift": "ঢ়",
+      "shift_codepoints": [
+        "U+09DD"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 79,
+      "vk_name": "VK_O",
+      "key_char": "o",
+      "normal": "গ",
+      "normal_codepoints": [
+        "U+0997"
+      ],
+      "normal_option": null,
+      "shift": "ঘ",
+      "shift_codepoints": [
+        "U+0998"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 73,
+      "vk_name": "VK_I",
+      "key_char": "i",
+      "normal": "হ",
+      "normal_codepoints": [
+        "U+09B9"
+      ],
+      "normal_option": null,
+      "shift": "ঞ",
+      "shift_codepoints": [
+        "U+099E"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 85,
+      "vk_name": "VK_U",
+      "key_char": "u",
+      "normal": "জ",
+      "normal_codepoints": [
+        "U+099C"
+      ],
+      "normal_option": null,
+      "shift": "ঝ",
+      "shift_codepoints": [
+        "U+099D"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 89,
+      "vk_name": "VK_Y",
+      "key_char": "y",
+      "normal": "চ",
+      "normal_codepoints": [
+        "U+099A"
+      ],
+      "normal_option": null,
+      "shift": "ছ",
+      "shift_codepoints": [
+        "U+099B"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 84,
+      "vk_name": "VK_T",
+      "key_char": "t",
+      "normal": "ট",
+      "normal_codepoints": [
+        "U+099F"
+      ],
+      "normal_option": null,
+      "shift": "ঠ",
+      "shift_codepoints": [
+        "U+09A0"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 82,
+      "vk_name": "VK_R",
+      "key_char": "r",
+      "normal": "প",
+      "normal_codepoints": [
+        "U+09AA"
+      ],
+      "normal_option": null,
+      "shift": "ফ",
+      "shift_codepoints": [
+        "U+09AB"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 69,
+      "vk_name": "VK_E",
+      "key_char": "e",
+      "normal": "ড",
+      "normal_codepoints": [
+        "U+09A1"
+      ],
+      "normal_option": null,
+      "shift": "ঢ",
+      "shift_codepoints": [
+        "U+09A2"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 87,
+      "vk_name": "VK_W",
+      "key_char": "w",
+      "normal": "য",
+      "normal_codepoints": [
+        "U+09AF"
+      ],
+      "normal_option": null,
+      "shift": "য়",
+      "shift_codepoints": [
+        "U+09DF"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 81,
+      "vk_name": "VK_Q",
+      "key_char": "q",
+      "normal": "ঙ",
+      "normal_codepoints": [
+        "U+0999"
+      ],
+      "normal_option": null,
+      "shift": "ং",
+      "shift_codepoints": [
+        "U+0982"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 77,
+      "vk_name": "VK_M",
+      "key_char": "m",
+      "normal": "ম",
+      "normal_codepoints": [
+        "U+09AE"
+      ],
+      "normal_option": null,
+      "shift": "শ",
+      "shift_codepoints": [
+        "U+09B6"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 78,
+      "vk_name": "VK_N",
+      "key_char": "n",
+      "normal": "স",
+      "normal_codepoints": [
+        "U+09B8"
+      ],
+      "normal_option": null,
+      "shift": "ষ",
+      "shift_codepoints": [
+        "U+09B7"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 66,
+      "vk_name": "VK_B",
+      "key_char": "b",
+      "normal": "ন",
+      "normal_codepoints": [
+        "U+09A8"
+      ],
+      "normal_option": null,
+      "shift": "ণ",
+      "shift_codepoints": [
+        "U+09A3"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 86,
+      "vk_name": "VK_V",
+      "key_char": "v",
+      "normal": "র",
+      "normal_codepoints": [
+        "U+09B0"
+      ],
+      "normal_option": "Xtra",
+      "shift": "ল",
+      "shift_codepoints": [
+        "U+09B2"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 67,
+      "vk_name": "VK_C",
+      "key_char": "c",
+      "normal": "ে",
+      "normal_codepoints": [
+        "U+09C7"
+      ],
+      "normal_option": "Delay",
+      "shift": "ৈ",
+      "shift_codepoints": [
+        "U+09C8"
+      ],
+      "shift_option": "Delay"
+    },
+    {
+      "vk_code": 88,
+      "vk_name": "VK_X",
+      "key_char": "x",
+      "normal": "ও",
+      "normal_codepoints": [
+        "U+0993"
+      ],
+      "normal_option": null,
+      "shift": "ৗ",
+      "shift_codepoints": [
+        "U+09D7"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 90,
+      "vk_name": "VK_Z",
+      "key_char": "z",
+      "normal": "্র",
+      "normal_codepoints": [
+        "U+09CD",
+        "U+09B0"
+      ],
+      "normal_option": "DeInc1",
+      "shift": "্য",
+      "shift_codepoints": [
+        "U+09CD",
+        "U+09AF"
+      ],
+      "shift_option": "DeInc1"
+    },
+    {
+      "vk_code": 76,
+      "vk_name": "VK_L",
+      "key_char": "l",
+      "normal": "দ",
+      "normal_codepoints": [
+        "U+09A6"
+      ],
+      "normal_option": null,
+      "shift": "ধ",
+      "shift_codepoints": [
+        "U+09A7"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 75,
+      "vk_name": "VK_K",
+      "key_char": "k",
+      "normal": "ত",
+      "normal_codepoints": [
+        "U+09A4"
+      ],
+      "normal_option": null,
+      "shift": "থ",
+      "shift_codepoints": [
+        "U+09A5"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 74,
+      "vk_name": "VK_J",
+      "key_char": "j",
+      "normal": "ক",
+      "normal_codepoints": [
+        "U+0995"
+      ],
+      "normal_option": null,
+      "shift": "খ",
+      "shift_codepoints": [
+        "U+0996"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 72,
+      "vk_name": "VK_H",
+      "key_char": "h",
+      "normal": "ব",
+      "normal_codepoints": [
+        "U+09AC"
+      ],
+      "normal_option": null,
+      "shift": "ভ",
+      "shift_codepoints": [
+        "U+09AD"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 71,
+      "vk_name": "VK_G",
+      "key_char": "g",
+      "normal": "্",
+      "normal_codepoints": [
+        "U+09CD"
+      ],
+      "normal_option": "DeInc2",
+      "shift": "।",
+      "shift_codepoints": [
+        "U+0964"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 70,
+      "vk_name": "VK_F",
+      "key_char": "f",
+      "normal": "া",
+      "normal_codepoints": [
+        "U+09BE"
+      ],
+      "normal_option": null,
+      "shift": "অ",
+      "shift_codepoints": [
+        "U+0985"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 68,
+      "vk_name": "VK_D",
+      "key_char": "d",
+      "normal": "ি",
+      "normal_codepoints": [
+        "U+09BF"
+      ],
+      "normal_option": "Delay",
+      "shift": "ী",
+      "shift_codepoints": [
+        "U+09C0"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 83,
+      "vk_name": "VK_S",
+      "key_char": "s",
+      "normal": "ু",
+      "normal_codepoints": [
+        "U+09C1"
+      ],
+      "normal_option": null,
+      "shift": "ূ",
+      "shift_codepoints": [
+        "U+09C2"
+      ],
+      "shift_option": null
+    },
+    {
+      "vk_code": 65,
+      "vk_name": "VK_A",
+      "key_char": "a",
+      "normal": "ৃ",
+      "normal_codepoints": [
+        "U+09C3"
+      ],
+      "normal_option": null,
+      "shift": "র্",
+      "shift_codepoints": [
+        "U+09B0",
+        "U+09CD"
+      ],
+      "shift_option": "MoveL"
+    }
+  ],
+  "juks": [
+    {
+      "index": 0,
+      "seq": "্ি",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09BF"
+      ],
+      "out": "ই",
+      "out_codepoints": [
+        "U+0987"
+      ]
+    },
+    {
+      "index": 1,
+      "seq": "্ী",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C0"
+      ],
+      "out": "ঈ",
+      "out_codepoints": [
+        "U+0988"
+      ]
+    },
+    {
+      "index": 2,
+      "seq": "্ু",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C1"
+      ],
+      "out": "উ",
+      "out_codepoints": [
+        "U+0989"
+      ]
+    },
+    {
+      "index": 3,
+      "seq": "্ূ",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C2"
+      ],
+      "out": "ঊ",
+      "out_codepoints": [
+        "U+098A"
+      ]
+    },
+    {
+      "index": 4,
+      "seq": "্ৃ",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C3"
+      ],
+      "out": "ঋ",
+      "out_codepoints": [
+        "U+098B"
+      ]
+    },
+    {
+      "index": 5,
+      "seq": "্ে",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C7"
+      ],
+      "out": "এ",
+      "out_codepoints": [
+        "U+098F"
+      ]
+    },
+    {
+      "index": 6,
+      "seq": "্ৈ",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09C8"
+      ],
+      "out": "ঐ",
+      "out_codepoints": [
+        "U+0990"
+      ]
+    },
+    {
+      "index": 7,
+      "seq": "্ৗ",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09D7"
+      ],
+      "out": "ঔ",
+      "out_codepoints": [
+        "U+0994"
+      ]
+    },
+    {
+      "index": 8,
+      "seq": "ৌ",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+09D7"
+      ],
+      "out": "ৌ",
+      "out_codepoints": [
+        "U+09CC"
+      ]
+    },
+    {
+      "index": 9,
+      "seq": "ো",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+09BE"
+      ],
+      "out": "ো",
+      "out_codepoints": [
+        "U+09CB"
+      ]
+    },
+    {
+      "index": 10,
+      "seq": "্া",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09BE"
+      ],
+      "out": "আ",
+      "out_codepoints": [
+        "U+0986"
+      ]
+    },
+    {
+      "index": 11,
+      "seq": "অা",
+      "seq_codepoints": [
+        "U+0985",
+        "U+09BE"
+      ],
+      "out": "আ",
+      "out_codepoints": [
+        "U+0986"
+      ]
+    },
+    {
+      "index": 12,
+      "seq": "েঁৗ",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+0981",
+        "U+09D7"
+      ],
+      "out": "ৌঁ",
+      "out_codepoints": [
+        "U+09CC",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 13,
+      "seq": "েঁা",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+0981",
+        "U+09BE"
+      ],
+      "out": "োঁ",
+      "out_codepoints": [
+        "U+09CB",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 14,
+      "seq": "ঁা",
+      "seq_codepoints": [
+        "U+0981",
+        "U+09BE"
+      ],
+      "out": "াঁ",
+      "out_codepoints": [
+        "U+09BE",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 15,
+      "seq": "ঁু",
+      "seq_codepoints": [
+        "U+0981",
+        "U+09C1"
+      ],
+      "out": "ুঁ",
+      "out_codepoints": [
+        "U+09C1",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 16,
+      "seq": "ঁূ",
+      "seq_codepoints": [
+        "U+0981",
+        "U+09C2"
+      ],
+      "out": "ূঁ",
+      "out_codepoints": [
+        "U+09C2",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 17,
+      "seq": "ঁৃ",
+      "seq_codepoints": [
+        "U+0981",
+        "U+09C3"
+      ],
+      "out": "ৃঁ",
+      "out_codepoints": [
+        "U+09C3",
+        "U+0981"
+      ]
+    },
+    {
+      "index": 18,
+      "seq": "র‌্য",
+      "seq_codepoints": [
+        "U+09B0",
+        "U+200C",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": "র‌্য",
+      "out_codepoints": [
+        "U+09B0",
+        "U+200C",
+        "U+09CD",
+        "U+09AF"
+      ]
+    },
+    {
+      "index": 19,
+      "seq": "্্",
+      "seq_codepoints": [
+        "U+09CD",
+        "U+09CD"
+      ],
+      "out": "্‌",
+      "out_codepoints": [
+        "U+09CD",
+        "U+200C"
+      ]
+    },
+    {
+      "index": 20,
+      "seq": "ু্র",
+      "seq_codepoints": [
+        "U+09C1",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "out": "্রু",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09B0",
+        "U+09C1"
+      ]
+    },
+    {
+      "index": 21,
+      "seq": "ু্য",
+      "seq_codepoints": [
+        "U+09C1",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": "্যু",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09AF",
+        "U+09C1"
+      ]
+    },
+    {
+      "index": 22,
+      "seq": "ূ্র",
+      "seq_codepoints": [
+        "U+09C2",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "out": "্রূ",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09B0",
+        "U+09C2"
+      ]
+    },
+    {
+      "index": 23,
+      "seq": "ূ্য",
+      "seq_codepoints": [
+        "U+09C2",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": "্যূ",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09AF",
+        "U+09C2"
+      ]
+    },
+    {
+      "index": 24,
+      "seq": "ৃ্র",
+      "seq_codepoints": [
+        "U+09C3",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "out": "্রৃ",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09B0",
+        "U+09C3"
+      ]
+    },
+    {
+      "index": 25,
+      "seq": "ৃ্য",
+      "seq_codepoints": [
+        "U+09C3",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": "্যৃ",
+      "out_codepoints": [
+        "U+09CD",
+        "U+09AF",
+        "U+09C3"
+      ]
+    },
+    {
+      "index": 26,
+      "seq": "েো",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+09CB"
+      ],
+      "out": " ো",
+      "out_codepoints": [
+        "U+0020",
+        "U+09CB"
+      ]
+    },
+    {
+      "index": 27,
+      "seq": "েৌ",
+      "seq_codepoints": [
+        "U+09C7",
+        "U+09CC"
+      ],
+      "out": "ৌ",
+      "out_codepoints": [
+        "U+09CC"
+      ]
+    },
+    {
+      "index": 28,
+      "seq": " ু",
+      "seq_codepoints": [
+        "U+0020",
+        "U+09C1"
+      ],
+      "out": " ‍ু",
+      "out_codepoints": [
+        "U+0020",
+        "U+200D",
+        "U+09C1"
+      ]
+    },
+    {
+      "index": 29,
+      "seq": " ূ",
+      "seq_codepoints": [
+        "U+0020",
+        "U+09C2"
+      ],
+      "out": " ‍ূ",
+      "out_codepoints": [
+        "U+0020",
+        "U+200D",
+        "U+09C2"
+      ]
+    },
+    {
+      "index": 30,
+      "seq": " ৃ",
+      "seq_codepoints": [
+        "U+0020",
+        "U+09C3"
+      ],
+      "out": " ‍ৃ",
+      "out_codepoints": [
+        "U+0020",
+        "U+200D",
+        "U+09C3"
+      ]
+    },
+    {
+      "index": 31,
+      "seq": " ”",
+      "seq_codepoints": [
+        "U+0020",
+        "U+201D"
+      ],
+      "out": " “",
+      "out_codepoints": [
+        "U+0020",
+        "U+201C"
+      ]
+    },
+    {
+      "index": 32,
+      "seq": " ’",
+      "seq_codepoints": [
+        "U+0020",
+        "U+2019"
+      ],
+      "out": " ‘",
+      "out_codepoints": [
+        "U+0020",
+        "U+2018"
+      ]
+    },
+    {
+      "index": 33,
+      "seq": "র‌ে্য",
+      "seq_codepoints": [
+        "U+09B0",
+        "U+200C",
+        "U+09C7",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": " র‌্যে",
+      "out_codepoints": [
+        "U+0020",
+        "U+09B0",
+        "U+200C",
+        "U+09CD",
+        "U+09AF",
+        "U+09C7"
+      ]
+    },
+    {
+      "index": 34,
+      "seq": "র‌ৈ্য",
+      "seq_codepoints": [
+        "U+09B0",
+        "U+200C",
+        "U+09C8",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "out": " র‌্যৈ",
+      "out_codepoints": [
+        "U+0020",
+        "U+09B0",
+        "U+200C",
+        "U+09CD",
+        "U+09AF",
+        "U+09C8"
+      ]
+    }
+  ]
+}
